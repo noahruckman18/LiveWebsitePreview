@@ -1,0 +1,19 @@
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.masonry-lines {
+  background-image:
+    linear-gradient(to bottom, rgba(208, 0, 14, 0.06) 1px, transparent 1px);
+  background-size: 100% 36px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

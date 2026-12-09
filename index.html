@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-ntb-author="NTB Development" data-ntb-sig="NTB-DEV-F1289361FCD39B717DA024C3">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="author" content="NTB Development" />
+  <meta name="generator" content="NTB Development Custom Static Build" />
+  <meta name="dcterms.creator" content="NTB Development" />
+  <meta name="dcterms.rights" content="Architecture &amp; Source Code by NTB Development | Licensed to LBM Masonry LLC" />
+  <meta name="ntb-inquiry" content="If you need a website developed, please fill out this form: https://form.jotform.com/263145075701048" />
+  <meta name="ntb-signature" content="NTB-DEV-F1289361FCD39B717DA024C3" />
+  <title>LBM Masonry LLC | Architectural Brick, Block & Stone | Lafayette, IN</title>
+  <meta name="description" content="LBM Masonry LLC provides precision commercial and residential brick, block, and stonework across Lafayette and the Indiana Midwest since 2019." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-brand-cream text-brand-ink font-sans antialiased selection:bg-brand-red selection:text-white pb-24 lg:pb-0">
+
+  <div id="top" class="relative lg:min-h-screen flex flex-col bg-brand-cream border-b-2 border-brand-red/20">
+
+    <header class="w-full z-40 border-b border-brand-red/15 bg-brand-cream/95 backdrop-blur-md sticky top-0">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 border-2 border-brand-red flex items-center justify-center font-serif font-bold text-sm sm:text-base tracking-tight text-brand-red group-hover:bg-brand-red group-hover:text-brand-cream transition">
+            LBM
+          </div>
+          <div class="truncate">
+            <div class="font-display font-bold text-base sm:text-lg tracking-tight text-brand-ink leading-none truncate">
+              LBM MASONRY <span class="text-brand-red">LLC</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.2em] uppercase text-brand-ink/60 mt-1 truncate">
+              Lafayette, Indiana • Est. 2019
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 bg-brand-parchment border border-brand-red/20 rounded-full px-2 py-1.5 text-xs font-semibold tracking-wide uppercase">
+          <a href="#craft" class="px-4 py-1.5 rounded-full text-brand-ink hover:bg-brand-red hover:text-white transition">Craft &amp; Story</a>
+          <a href="#capabilities" class="px-4 py-1.5 rounded-full text-brand-ink hover:bg-brand-red hover:text-white transition">Capabilities</a>
+          <a href="#field-reel" class="px-4 py-1.5 rounded-full text-brand-ink hover:bg-brand-red hover:text-white transition">Field Showcase</a>
+          <a href="#questions" class="px-4 py-1.5 rounded-full text-brand-ink hover:bg-brand-red hover:text-white transition">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="tel:7653378144" class="hidden md:inline-flex items-center gap-2 text-sm font-display font-bold text-brand-ink hover:text-brand-red transition">
+            <span class="w-8 h-8 rounded-full bg-brand-parchment border border-brand-red/25 flex items-center justify-center text-brand-red text-xs">
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            (765) 337-8144
+          </a>
+          <button onclick="openEstimateDrawer()" class="hidden sm:inline-flex px-4 sm:px-5 py-2.5 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-widest hover:bg-brand-crimson transition shadow-sm">
+            Start a Bid / Quote
+          </button>
+
+          <a href="tel:7653378144" aria-label="Call LBM Masonry LLC" class="sm:hidden w-10 h-10 border border-brand-red/30 bg-brand-parchment text-brand-red flex items-center justify-center">
+            <i class="fa-solid fa-phone text-sm"></i>
+          </a>
+          <button id="mobile-nav-toggle" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden w-10 h-10 border border-brand-ink/15 flex items-center justify-center text-brand-ink hover:text-brand-red active:bg-brand-parchment">
+            <i id="mobile-nav-icon" class="fa-solid fa-bars-staggered text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-brand-cream border-t border-brand-red/20 px-5 pt-3 pb-6 shadow-2xl">
+        <div class="divide-y divide-brand-red/10 text-base font-display font-bold">
+          <a href="#craft" class="mobile-nav-link flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red">
+            <span>Craft &amp; Story</span>
+            <i class="fa-solid fa-chevron-right text-xs text-brand-red/60"></i>
+          </a>
+          <a href="#capabilities" class="mobile-nav-link flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red">
+            <span>Masonry Capabilities</span>
+            <i class="fa-solid fa-chevron-right text-xs text-brand-red/60"></i>
+          </a>
+          <a href="#field-reel" class="mobile-nav-link flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red">
+            <span>Field Showcase</span>
+            <i class="fa-solid fa-chevron-right text-xs text-brand-red/60"></i>
+          </a>
+          <a href="#questions" class="mobile-nav-link flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red">
+            <span>FAQ</span>
+            <i class="fa-solid fa-chevron-right text-xs text-brand-red/60"></i>
+          </a>
+          <a href="#contact-band" class="mobile-nav-link flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red">
+            <span>Contact &amp; Location</span>
+            <i class="fa-solid fa-chevron-right text-xs text-brand-red/60"></i>
+          </a>
+        </div>
+        <div class="mt-4 pt-4 border-t border-brand-red/15 grid grid-cols-1 gap-2.5">
+          <button onclick="closeMobileMenu(); openEstimateDrawer();" class="w-full py-3.5 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-widest">
+            Request Free Project Estimate
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 max-w-[1400px] w-full mx-auto grid lg:grid-cols-12">
+
+      <div class="lg:col-span-7 px-5 sm:px-10 lg:px-14 py-10 sm:py-14 lg:py-20 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-brand-red/15 masonry-lines">
+        <div class="space-y-5 sm:space-y-7 max-w-2xl">
+          <div class="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-brand-red">
+            <span class="w-6 sm:w-8 h-[2px] bg-brand-red shrink-0"></span>
+            <span>Commercial &amp; Residential Masonry</span>
+          </div>
+
+          <h1 class="font-serif font-bold text-[2.65rem] leading-[1.03] sm:text-6xl lg:text-[4.5rem] text-brand-ink tracking-tight">
+            Precision <span class="italic text-brand-red">Brick, Block</span> &amp; Architectural Stone.
+          </h1>
+
+          <p class="text-[15px] sm:text-lg text-brand-ink/80 leading-relaxed max-w-xl">
+            Serving general contractors, builders, and homeowners across Lafayette and the Indiana Midwest since 2019. Built with structural integrity, clean mortar lines, and an uncompromising commitment to excellence.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+            <button onclick="openEstimateDrawer()" class="w-full sm:w-auto justify-center px-7 py-4 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-[0.18em] hover:bg-brand-crimson transition inline-flex items-center gap-3 shadow-md">
+              Request Project Estimate <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
+            <a href="#field-reel" class="w-full sm:w-auto justify-center px-7 py-4 border border-brand-ink/30 text-brand-ink font-display font-bold text-xs uppercase tracking-[0.18em] hover:border-brand-red hover:text-brand-red transition inline-flex items-center gap-2.5">
+              <i class="fa-solid fa-play text-brand-red"></i> Watch Field Reel
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-8 sm:pt-12 mt-8 sm:mt-12 border-t border-brand-red/20">
+          <div class="flex sm:block items-baseline justify-between border-b sm:border-b-0 border-brand-red/10 pb-2.5 sm:pb-0">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-brand-red">01 / Structural</div>
+            <div class="font-display font-bold text-base sm:text-lg text-brand-ink sm:mt-1">CMU &amp; Load Block</div>
+          </div>
+          <div class="flex sm:block items-baseline justify-between border-b sm:border-b-0 border-brand-red/10 pb-2.5 sm:pb-0">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-brand-red">02 / Exterior</div>
+            <div class="font-display font-bold text-base sm:text-lg text-brand-ink sm:mt-1">Custom Brickwork</div>
+          </div>
+          <div class="flex sm:block items-baseline justify-between">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-brand-red">03 / Detail</div>
+            <div class="font-display font-bold text-base sm:text-lg text-brand-ink sm:mt-1">Natural &amp; Veneer Stone</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative h-[360px] sm:h-[460px] lg:h-auto lg:min-h-full bg-brand-crimson overflow-hidden group">
+        <img
+          src="https://static.wixstatic.com/media/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg/v1/fill/w_1000,h_1300,al_c,q_85,enc_avif,quality_auto/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg"
+          alt="Brick Construction Craftsmanship by LBM Masonry LLC"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/85 via-transparent to-brand-crimson/20"></div>
+
+        <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-brand-cream/95 backdrop-blur-md p-4 sm:p-5 border-l-4 border-brand-red shadow-xl">
+          <div class="flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-red mb-1">
+            <span>Lafayette, IN Headquarters</span>
+            <span>Est. 2019</span>
+          </div>
+          <p class="font-serif italic text-lg sm:text-xl font-bold text-brand-ink leading-snug">
+            “Committed to Excellence in every course we lay.”
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-brand-red text-brand-cream py-3.5 px-4 sm:px-8 border-b border-brand-crimson">
+    <div class="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center justify-between gap-2.5 sm:gap-4 text-[11px] sm:text-xs font-display font-bold uppercase tracking-[0.15em] sm:tracking-[0.18em]">
+      <span><i class="fa-solid fa-diamond text-[8px] mr-2 text-brand-sand"></i> Commercial Masonry Subcontracting</span>
+      <span><i class="fa-solid fa-diamond text-[8px] mr-2 text-brand-sand"></i> Residential Brick &amp; Stone</span>
+      <span><i class="fa-solid fa-diamond text-[8px] mr-2 text-brand-sand"></i> Structural CMU Block</span>
+      <span><i class="fa-solid fa-diamond text-[8px] mr-2 text-brand-sand"></i> Lafayette &amp; Indiana Midwest</span>
+    </div>
+  </div>
+
+  <section id="craft" class="py-14 sm:py-20 lg:py-28 bg-brand-cream">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <div class="lg:col-span-6 relative order-2 lg:order-1">
+          <div class="grid grid-cols-12 gap-3 sm:gap-4 items-end">
+            <div class="col-span-7 overflow-hidden border border-brand-red/20 shadow-lg bg-brand-parchment">
+              <img
+                src="https://static.wixstatic.com/media/95f186_655b5e91757c45dfa3573ad5bbcdd465~mv2.jpeg/v1/fill/w_800,h_1050,al_c,q_85,enc_avif,quality_auto/95f186_655b5e91757c45dfa3573ad5bbcdd465~mv2.jpeg"
+                alt="LBM Masonry LLC Exterior Brickwork"
+                class="w-full h-[270px] sm:h-[380px] lg:h-[430px] object-cover hover:scale-105 transition duration-500"
+              />
+            </div>
+            <div class="col-span-5 space-y-3 sm:space-y-4">
+              <div class="bg-brand-parchment border border-brand-red/25 p-3.5 sm:p-5">
+                <div class="font-serif italic text-2xl sm:text-3xl font-bold text-brand-red leading-none">2019</div>
+                <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-brand-ink mt-1.5">Founded in Lafayette, IN</div>
+              </div>
+              <div class="overflow-hidden border border-brand-red/20 shadow-lg">
+                <img
+                  src="https://static.wixstatic.com/media/95f186_25aa290e0baf4b8ea37cecd7251c78f4~mv2.jpeg/v1/fill/w_650,h_850,al_c,q_85,enc_avif,quality_auto/95f186_25aa290e0baf4b8ea37cecd7251c78f4~mv2.jpeg"
+                  alt="LBM Masonry LLC Stone and Brick Detail"
+                  class="w-full h-[185px] sm:h-[260px] lg:h-[300px] object-cover hover:scale-105 transition duration-500"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:pl-8 space-y-5 sm:space-y-6 order-1 lg:order-2">
+          <div class="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">
+            About LBM Masonry LLC
+          </div>
+          <h2 class="font-serif font-bold text-3xl sm:text-5xl text-brand-ink leading-[1.08]">
+            A Midwest Masonry Partner Built on <span class="italic text-brand-red">Lasting Relationships.</span>
+          </h2>
+          <p class="text-[15px] sm:text-lg text-brand-ink/80 leading-relaxed">
+            Welcome to LBM Masonry LLC Headquartered on Old U.S. 231 in Lafayette, we deliver high-precision masonry services for both commercial builders and residential homeowners throughout the Indiana Midwest.
+          </p>
+          <p class="text-sm sm:text-base text-brand-ink/75 leading-relaxed">
+            Our experienced crew specializes in block, brick, and stonework—bringing strict attention to detail, job-site safety, and reliable scheduling to every project. Since opening our doors in 2019, our reputation has grown through repeat general contractor partnerships and satisfied homeowners.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-5 pt-4 border-t border-brand-red/15">
+            <div>
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-brand-red">Commercial Reliability</h3>
+              <p class="text-sm text-brand-ink/75 mt-1">Accurate blueprint takeoffs, coordinated material staging, and crew throughput that keeps your build on schedule.</p>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-brand-red">Residential Craftsmanship</h3>
+              <p class="text-sm text-brand-ink/75 mt-1">Clean mortar tooling, weather-tight flashing, and architectural stone or brick finishes tailored to your home.</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button onclick="openEstimateDrawer()" class="inline-flex items-center gap-2 font-display font-bold text-xs uppercase tracking-[0.18em] text-brand-red border-b-2 border-brand-red pb-1.5 hover:text-brand-crimson hover:border-brand-crimson transition">
+              Discuss Your Upcoming Project <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="py-14 sm:py-20 lg:py-28 bg-brand-parchment border-y border-brand-red/20">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">Our Specialties</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-5xl text-brand-ink mt-2">
+            Core Masonry Capabilities
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-brand-ink/75 max-w-md">
+          Tap a division below to inspect our scope of work across commercial, residential, and restoration projects.
+        </p>
+      </div>
+
+      <div class="flex lg:hidden gap-2 overflow-x-auto no-scrollbar pb-4 mb-2" id="mobile-cap-pills">
+        <button data-cap="0" class="mobile-cap-pill shrink-0 px-4 py-2.5 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-wider shadow-sm transition">
+          01. Commercial Brick &amp; Block
+        </button>
+        <button data-cap="1" class="mobile-cap-pill shrink-0 px-4 py-2.5 bg-brand-cream text-brand-ink border border-brand-red/25 font-display font-bold text-xs uppercase tracking-wider transition">
+          02. Custom Stonework
+        </button>
+        <button data-cap="2" class="mobile-cap-pill shrink-0 px-4 py-2.5 bg-brand-cream text-brand-ink border border-brand-red/25 font-display font-bold text-xs uppercase tracking-wider transition">
+          03. Residential &amp; Repairs
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+
+        <div class="hidden lg:flex lg:col-span-5 flex-col justify-between gap-3" id="capability-tabs">
+          <button data-cap="0" class="cap-tab active text-left p-6 border-l-4 border-brand-red bg-brand-cream shadow-md transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-red">01 • Commercial Subcontracting</span>
+              <i class="fa-solid fa-arrow-right text-brand-red"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-brand-ink mt-1.5">Commercial Brick &amp; CMU Block</h3>
+            <p class="text-sm text-brand-ink/70 mt-1">Structural concrete masonry units, commercial facades &amp; retail builds.</p>
+          </button>
+
+          <button data-cap="1" class="cap-tab text-left p-6 border-l-4 border-transparent bg-brand-cream/55 hover:bg-brand-cream transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-ink/60">02 • Architectural Finishes</span>
+              <i class="fa-solid fa-arrow-right text-brand-ink/40"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-brand-ink mt-1.5">Custom Stonework &amp; Veneers</h3>
+            <p class="text-sm text-brand-ink/70 mt-1">Natural limestone, fieldstone, cultured stone facades &amp; fireplaces.</p>
+          </button>
+
+          <button data-cap="2" class="cap-tab text-left p-6 border-l-4 border-transparent bg-brand-cream/55 hover:bg-brand-cream transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-ink/60">03 • Homeowners &amp; Preservation</span>
+              <i class="fa-solid fa-arrow-right text-brand-ink/40"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-brand-ink mt-1.5">Residential Masonry &amp; Repairs</h3>
+            <p class="text-sm text-brand-ink/70 mt-1">New home brick exteriors, chimney rebuilds, tuckpointing &amp; hardscapes.</p>
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 bg-brand-cream border border-brand-red/20 shadow-xl flex flex-col justify-between overflow-hidden">
+          <div class="grid md:grid-cols-12 flex-1">
+            <div class="md:col-span-5 relative h-56 sm:h-72 md:h-auto md:min-h-[260px]">
+              <img
+                id="cap-image"
+                src="https://static.wixstatic.com/media/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg/v1/fill/w_800,h_900,al_c,q_85,enc_avif,quality_auto/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg"
+                alt="Masonry Specialty"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute top-3 left-3 bg-brand-red text-brand-cream text-[10px] font-bold uppercase tracking-widest px-2.5 py-1">
+                Indiana Midwest
+              </div>
+            </div>
+
+            <div class="md:col-span-7 p-6 sm:p-9 flex flex-col justify-between">
+              <div>
+                <span id="cap-tag" class="text-xs font-bold uppercase tracking-[0.2em] text-brand-red">Commercial Division</span>
+                <h3 id="cap-title" class="font-serif font-bold text-2xl sm:text-3xl text-brand-ink mt-1.5">Commercial Brick &amp; CMU Block</h3>
+                <p id="cap-desc" class="text-sm sm:text-base text-brand-ink/80 leading-relaxed mt-3">
+                  We partner with general contractors across Lafayette and Central Indiana to deliver structural CMU block walls, fire-rated partitions, and architectural brick veneers that pass inspection the first time.
+                </p>
+
+                <ul id="cap-bullets" class="mt-5 space-y-2.5 text-sm font-medium text-brand-ink">
+                  <li class="flex items-start gap-2.5"><i class="fa-solid fa-square-check text-brand-red mt-1"></i> <span>Structural CMU Block &amp; Grouted Walls</span></li>
+                  <li class="flex items-start gap-2.5"><i class="fa-solid fa-square-check text-brand-red mt-1"></i> <span>Commercial Face Brick &amp; Architectural Veneers</span></li>
+                  <li class="flex items-start gap-2.5"><i class="fa-solid fa-square-check text-brand-red mt-1"></i> <span>Blueprint Plan Review &amp; Timely Bid Turnaround</span></li>
+                </ul>
+              </div>
+
+              <div class="pt-6 mt-6 border-t border-brand-red/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <button id="cap-cta-btn" onclick="openEstimateDrawer('Commercial Brick & CMU Block')" class="w-full sm:w-auto text-center px-6 py-3.5 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-widest hover:bg-brand-crimson transition">
+                  Request Bid for This Service
+                </button>
+                <a href="tel:7653378144" class="text-center sm:text-left text-xs font-bold uppercase tracking-wider text-brand-ink hover:text-brand-red py-1">
+                  Or Call (765) 337-8144
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="field-reel" class="py-14 sm:py-20 lg:py-28 bg-brand-crimson text-brand-cream">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-5 space-y-4 sm:space-y-5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-brand-sand">
+            <i class="fa-solid fa-video"></i> On-Site Execution
+          </div>
+          <h2 class="font-serif font-bold text-3xl sm:text-5xl text-white leading-tight">
+            See Our Crew in Action on the Job Site.
+          </h2>
+          <p class="text-brand-cream/85 text-sm sm:text-base leading-relaxed">
+            Every project starts with careful layout, level courses, and durable mortar mixes engineered for Indiana's four-season climate.
+          </p>
+          <div class="pt-2 space-y-3 text-sm text-brand-parchment">
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-red flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+              <span>On-site measurement, blueprint review &amp; clear pricing</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-red flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+              <span>Clean staging &amp; precision brick, block, or stone installation</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-red flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+              <span>Final walkthrough to ensure 100% customer satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="border-2 border-brand-cream/25 shadow-2xl bg-brand-ink overflow-hidden">
+            <div class="aspect-video">
+              <video
+                class="w-full h-full object-cover"
+                controls
+                muted
+                loop
+                playsinline
+                poster="https://static.wixstatic.com/media/11062b_07d556f3b23f443dbe3998dbab53f116f000.jpg/v1/fill/w_950,h_624,al_c,q_85,enc_avif,quality_auto/11062b_07d556f3b23f443dbe3998dbab53f116f000.jpg"
+                src="https://video.wixstatic.com/video/11062b_07d556f3b23f443dbe3998dbab53f116/480p/mp4/file.mp4"
+              ></video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" class="py-14 sm:py-20 lg:py-28 bg-brand-cream">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14">
+
+      <div class="lg:col-span-7">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">Common Inquiries</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-brand-ink mt-2 mb-6 sm:mb-8">Frequently Asked Questions</h2>
+
+        <div class="divide-y divide-brand-red/20 border-y border-brand-red/20">
+          <div class="py-4 sm:py-5">
+            <button class="faq-trigger w-full flex items-center justify-between text-left font-display font-bold text-base sm:text-lg text-brand-ink hover:text-brand-red transition gap-4">
+              <span>Do you handle both commercial subcontracting and residential jobs?</span>
+              <span class="text-brand-red text-xl font-normal shrink-0">+</span>
+            </button>
+            <div class="faq-panel hidden pt-3 text-sm sm:text-base text-brand-ink/80 leading-relaxed">
+              Yes. LBM Masonry LLC serves commercial general contractors with structural CMU block and brick veneer packages, as well as residential homeowners seeking custom stonework, brick exteriors, chimneys, and repairs.
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5">
+            <button class="faq-trigger w-full flex items-center justify-between text-left font-display font-bold text-base sm:text-lg text-brand-ink hover:text-brand-red transition gap-4">
+              <span>Where is LBM Masonry LLC located and what areas do you cover?</span>
+              <span class="text-brand-red text-xl font-normal shrink-0">+</span>
+            </button>
+            <div class="faq-panel hidden pt-3 text-sm sm:text-base text-brand-ink/80 leading-relaxed">
+              Our office is located at 3314 Old U.S. 231, Lafayette, IN 47909. We serve Lafayette, West Lafayette, Tippecanoe County, and communities throughout the Indiana Midwest.
+            </div>
+          </div>
+
+          <div class="py-4 sm:py-5">
+            <button class="faq-trigger w-full flex items-center justify-between text-left font-display font-bold text-base sm:text-lg text-brand-ink hover:text-brand-red transition gap-4">
+              <span>How can I send plans or request an estimate?</span>
+              <span class="text-brand-red text-xl font-normal shrink-0">+</span>
+            </button>
+            <div class="faq-panel hidden pt-3 text-sm sm:text-base text-brand-ink/80 leading-relaxed">
+              Tap any "Request Project Estimate" button on this page to open our project inquiry drawer, call us directly at <a href="tel:7653378144" class="text-brand-red font-bold underline">(765) 337-8144</a>, or email blueprints and project details to <a href="mailto:bugarinmasonryinc@yahoo.com" class="text-brand-red font-bold underline">bugarinmasonryinc@yahoo.com</a>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="contact-band" class="lg:col-span-5">
+        <div class="bg-brand-parchment border-2 border-brand-red/25 p-6 sm:p-10 space-y-5 sm:space-y-6">
+          <div class="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">Direct Contact</div>
+          <h3 class="font-serif font-bold text-3xl sm:text-4xl text-brand-ink leading-tight">
+            Ready to Schedule Your Masonry Project?
+          </h3>
+          <p class="text-sm text-brand-ink/80 leading-relaxed">
+            Reach our Lafayette office by phone, email, or submit your project scope online for a prompt response.
+          </p>
+
+          <div class="space-y-4 pt-1 text-sm">
+            <a href="tel:7653378144" class="flex items-center gap-3.5 font-display font-bold text-lg text-brand-ink hover:text-brand-red transition py-1">
+              <i class="fa-solid fa-phone text-brand-red w-5"></i>
+              (765) 337-8144
+            </a>
+            <a href="mailto:bugarinmasonryinc@yahoo.com" class="flex items-center gap-3.5 font-semibold text-brand-ink hover:text-brand-red transition break-all py-1">
+              <i class="fa-solid fa-envelope text-brand-red w-5 shrink-0"></i>
+              <span>bugarinmasonryinc@yahoo.com</span>
+            </a>
+            <div class="flex items-start gap-3.5 text-brand-ink/85 py-1">
+              <i class="fa-solid fa-location-dot text-brand-red w-5 mt-1 shrink-0"></i>
+              <span>3314 Old U.S. 231, Lafayette, IN 47909, United States</span>
+            </div>
+          </div>
+
+          <button onclick="openEstimateDrawer()" class="w-full py-4 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-[0.18em] hover:bg-brand-crimson transition shadow-md">
+            Open Project Estimate Form
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-brand-ink text-brand-cream py-12 sm:py-14 border-t-4 border-brand-red">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-10 grid md:grid-cols-12 gap-8 sm:gap-10 items-start">
+      <div class="md:col-span-5 space-y-3">
+        <div class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">
+          LBM MASONRY <span class="text-brand-red">LLC</span>
+        </div>
+        <p class="text-sm text-brand-cream/75 max-w-md leading-relaxed">
+          Commercial &amp; Residential Masonry Subcontractor serving Lafayette and the Indiana Midwest since 2019.
+        </p>
+        <p class="text-xs text-brand-cream/65 pt-1 leading-relaxed">
+          3314 Old U.S. 231, Lafayette, IN 47909<br class="sm:hidden" />
+          <span class="hidden sm:inline"> • </span>
+          <a href="tel:7653378144" class="underline hover:text-white">(765) 337-8144</a> •
+          <a href="mailto:bugarinmasonryinc@yahoo.com" class="underline hover:text-white break-all">bugarinmasonryinc@yahoo.com</a>
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2 text-sm">
+        <div class="text-xs font-bold uppercase tracking-widest text-brand-sand mb-2.5">Navigation</div>
+        <div class="grid grid-cols-2 md:grid-cols-1 gap-2">
+          <a href="#top" class="text-brand-cream/80 hover:text-white py-0.5">Home</a>
+          <a href="#craft" class="text-brand-cream/80 hover:text-white py-0.5">Craft &amp; Story</a>
+          <a href="#capabilities" class="text-brand-cream/80 hover:text-white py-0.5">Masonry Specialties</a>
+          <a href="#field-reel" class="text-brand-cream/80 hover:text-white py-0.5">Field Showcase</a>
+          <a href="#questions" class="text-brand-cream/80 hover:text-white py-0.5">FAQ</a>
+        </div>
+      </div>
+
+      <div class="md:col-span-4 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-widest text-brand-sand">Stay Informed</div>
+        <p class="text-sm text-brand-cream/75">Join our newsletter for project updates and seasonal scheduling.</p>
+        <form id="footer-newsletter" class="flex flex-col sm:flex-row gap-2 sm:gap-0">
+          <input type="email" required placeholder="Enter your email here" class="w-full flex-1 px-4 py-3 bg-brand-cream text-brand-ink text-base sm:text-sm focus:outline-none" />
+          <button type="submit" class="w-full sm:w-auto px-5 py-3 bg-brand-red text-white font-display font-bold text-xs uppercase tracking-wider hover:bg-brand-crimson transition">
+            Submit
+          </button>
+        </form>
+        <p id="footer-news-msg" class="hidden text-xs font-semibold text-brand-sand">Thanks for subscribing!</p>
+      </div>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-10 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-xs text-brand-cream/55 gap-2 text-center sm:text-left">
+      <span>© 2026 LBM Masonry LLC All Rights Reserved.</span>
+      <span>Lafayette, Indiana</span>
+    </div>
+  </footer>
+
+  <div id="estimate-drawer-backdrop" onclick="closeEstimateDrawer()" class="fixed inset-0 bg-brand-ink/75 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="estimate-drawer" class="fixed inset-y-0 right-0 h-dvh w-full sm:max-w-lg bg-brand-cream text-brand-ink z-50 shadow-2xl sm:border-l-4 border-brand-red transform translate-x-full transition-transform duration-300 overflow-y-auto p-5 sm:p-8 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-brand-red/20">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red">LBM Masonry LLC</span>
+          <h3 class="font-serif font-bold text-2xl sm:text-3xl text-brand-ink">Request a Bid or Estimate</h3>
+        </div>
+        <button onclick="closeEstimateDrawer()" aria-label="Close Estimate Form" class="w-10 h-10 border border-brand-ink/20 flex items-center justify-center text-brand-ink hover:bg-brand-red hover:text-white transition shrink-0">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="drawer-quote-form" class="space-y-4 mt-5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1">Full Name / Company *</label>
+          <input type="text" required placeholder="Your Name or General Contractor" class="w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1">Phone Number *</label>
+            <input type="tel" required placeholder="(765) 555-0144" class="w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1">Email *</label>
+            <input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1">Masonry Division *</label>
+            <select id="drawer-service-select" class="w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none">
+              <option value="Commercial Brick & CMU Block">Commercial Brick &amp; CMU Block</option>
+              <option value="Custom Stonework & Veneers">Custom Stonework &amp; Veneers</option>
+              <option value="Residential Masonry & Repairs">Residential Masonry &amp; Repairs</option>
+              <option value="Other Masonry Project">Other Masonry Project</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1">Project City *</label>
+            <input type="text" required placeholder="Lafayette, IN" class="w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1">Project Scope &amp; Timeline *</label>
+          <textarea rows="3" required placeholder="Tell us about your block, brick, or stonework scope..." class="w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-[0.18em] hover:bg-brand-crimson transition shadow-md">
+          Submit Project Inquiry
+        </button>
+      </form>
+
+      <div id="drawer-success-msg" class="hidden mt-4 p-4 bg-brand-parchment border-l-4 border-brand-red text-sm text-brand-ink">
+        <strong>Inquiry Received!</strong> Thank you for contacting LBM Masonry LLC For immediate assistance, call <a href="tel:7653378144" class="text-brand-red font-bold underline">(765) 337-8144</a>.
+      </div>
+    </div>
+
+    <div class="pt-5 mt-6 border-t border-brand-red/15 text-xs text-brand-ink/70 flex items-center justify-between">
+      <span>Direct Line: <a href="tel:7653378144" class="font-bold text-brand-ink underline">(765) 337-8144</a></span>
+      <span>Lafayette, IN</span>
+    </div>
+  </aside>
+
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-brand-ink border-t border-brand-red/40 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] grid grid-cols-2 gap-2.5 shadow-2xl">
+    <a href="tel:7653378144" class="py-3 bg-brand-cream text-brand-ink font-display font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-1.5">
+      <i class="fa-solid fa-phone text-brand-red"></i> (765) 337-8144
+    </a>
+    <button onclick="openEstimateDrawer()" class="py-3 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-1.5">
+      Request Quote
+    </button>
+  </div>
+
+  <script src="js/main.js"></script>
+  <template id="ntb-dev-easter-egg" data-agency="NTB Development" data-form="https://form.jotform.com/263145075701048">If you need a website developed, please fill out this form: https://form.jotform.com/263145075701048</template>
+</body>
+</html>
