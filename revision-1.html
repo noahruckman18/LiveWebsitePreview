@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Revision 1 Walkthrough — LBM Masonry LLC | NTB Development</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    html, body {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background-color: #0F172A;
+      color: #0F172A;
+    }
+    .font-brand { font-family: 'Montserrat', sans-serif; }
+    .editor-scroll::-webkit-scrollbar { width: 6px; }
+    .editor-scroll::-webkit-scrollbar-track { background: #F1F5F9; }
+    .editor-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    .editor-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="flex flex-col h-dvh overflow-hidden">
+
+  <!-- Top Studio Bar -->
+  <header class="shrink-0 bg-slate-950 text-white border-b border-slate-800 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-30">
+    <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+      <a href="index.html" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs px-3 py-2 rounded-lg border border-slate-700 transition shrink-0">
+        <i class="fa-solid fa-arrow-left text-amber-400"></i>
+        <span class="hidden sm:inline">Exit to Site</span>
+      </a>
+      <div class="truncate">
+        <div class="flex items-center gap-2">
+          <span class="font-brand font-black text-xs sm:text-sm tracking-tight text-white truncate">LBM MASONRY LLC</span>
+          <span class="inline-block bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0">
+            Revision 1
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-400 truncate">Click any element in the live view to add a revision comment</p>
+      </div>
+    </div>
+
+    <!-- Center Viewport Toggle (Desktop vs Mobile) -->
+    <div class="hidden lg:flex items-center bg-slate-900 border border-slate-800 rounded-lg p-1 text-xs font-bold">
+      <button type="button" id="vp-desktop-btn" onclick="setPreviewViewport('desktop')" class="px-3 py-1.5 rounded-md bg-slate-700 text-amber-300 transition flex items-center gap-1.5">
+        <i class="fa-solid fa-desktop"></i> Desktop View
+      </button>
+      <button type="button" id="vp-mobile-btn" onclick="setPreviewViewport('mobile')" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition flex items-center gap-1.5">
+        <i class="fa-solid fa-mobile-screen-button"></i> Mobile View
+      </button>
+    </div>
+
+    <!-- Mobile Pane Switcher + Revision Counter -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" onclick="document.getElementById('welcome-guide-backdrop')?.classList.remove('hidden'); document.getElementById('welcome-guide-modal')?.classList.remove('hidden');" title="How to use Revision 1" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 transition">
+        <i class="fa-solid fa-circle-question"></i>
+        <span class="hidden md:inline">How It Works</span>
+      </button>
+      <span id="changes-badge" class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold px-2.5 py-1.5 rounded-lg">
+        <i class="fa-solid fa-comment-dots"></i> <span id="changes-count">0</span> Notes
+      </span>
+      <div class="flex lg:hidden bg-slate-900 border border-slate-700 rounded-lg p-0.5 text-xs font-bold">
+        <button type="button" id="pane-preview-btn" onclick="switchMobilePane('preview')" class="px-2.5 py-1.5 rounded-md bg-red-600 text-white">
+          Live View
+        </button>
+        <button type="button" id="pane-edit-btn" onclick="switchMobilePane('edit')" class="px-2.5 py-1.5 rounded-md text-slate-300">
+          Notes &amp; Submit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Split Workspace -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- LEFT PANE: Revision 1 Walkthrough, Pin List & Submit Form -->
+    <aside id="left-editor-pane" class="hidden lg:flex w-full lg:w-[440px] xl:w-[480px] shrink-0 bg-slate-100 border-r border-slate-300 flex-col h-full">
+
+      <!-- Progress Header & Compact Step Jump Selector (Zero horizontal overflow) -->
+      <div class="shrink-0 bg-white border-b border-slate-200 px-4 pt-3 pb-3 space-y-2.5 shadow-2xs">
+        <div class="flex items-center justify-between text-xs">
+          <span id="wizard-step-label" class="font-brand font-extrabold uppercase tracking-wider text-red-600">
+            Step 1 of 7 • Header &amp; Contact
+          </span>
+          <span id="wizard-progress-pct" class="font-bold text-slate-500">14%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="wizard-progress-bar" class="h-full bg-gradient-to-r from-red-600 to-amber-500 transition-all duration-300" style="width: 14.28%"></div>
+        </div>
+        <div class="grid grid-cols-7 gap-1 pt-0.5" id="wizard-step-pills">
+          <button type="button" data-step-pill="0" onclick="goToStep(0)" title="1. Header & Contact" class="step-pill py-1.5 rounded-md text-[11px] font-extrabold bg-slate-900 text-amber-300 text-center">1</button>
+          <button type="button" data-step-pill="1" onclick="goToStep(1)" title="2. Hero Banner" class="step-pill py-1.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 text-center">2</button>
+          <button type="button" data-step-pill="2" onclick="goToStep(2)" title="3. Craft & Story" class="step-pill py-1.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 text-center">3</button>
+          <button type="button" data-step-pill="3" onclick="goToStep(3)" title="4. Masonry Capabilities" class="step-pill py-1.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 text-center">4</button>
+          <button type="button" data-step-pill="4" onclick="goToStep(4)" title="5. Field Showcase" class="step-pill py-1.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 text-center">5</button>
+          <button type="button" data-step-pill="5" onclick="goToStep(5)" title="6. FAQ & Contact" class="step-pill py-1.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 text-center">6</button>
+          <button type="button" data-step-pill="6" onclick="goToStep(6)" title="7. Revision 1 Summary" class="step-pill py-1.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 text-center">7</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Step Container -->
+      <div id="wizard-scroll-area" class="flex-1 overflow-y-auto editor-scroll p-4 sm:p-5 space-y-4">
+
+        <!-- Interactive Click-to-Select Helper Card (Shown on Steps 1-6) -->
+        <div id="click-helper-banner" class="bg-slate-900 text-white rounded-xl p-4 border-l-4 border-amber-400 space-y-1.5 shadow-xs">
+          <div class="flex items-center justify-between">
+            <span id="step-badge-text" class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Revision 1 • Step 1 of 7</span>
+            <span class="text-[10px] font-bold bg-white/10 text-slate-200 px-2 py-0.5 rounded">Click-to-Comment Active</span>
+          </div>
+          <h2 id="step-heading-text" class="font-brand font-black text-base">Header, Location &amp; Contact</h2>
+          <p id="step-desc-text" class="text-xs text-slate-300 leading-relaxed">
+            Hover over any headline, paragraph, button, or photo in the live view on the right and <strong>click what you want changed</strong> to open a revision comment dialog.
+          </p>
+        </div>
+
+        <!-- Capabilities Tab Switcher Helper (Only visible on Step 4: Services) -->
+        <div id="step4-tab-helper" class="hidden bg-white rounded-xl border border-slate-200 p-3.5 space-y-2 shadow-2xs">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">Switch Service Division in Live View:</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="switchIframeCapability(0)" class="px-2 py-2 rounded-lg bg-slate-900 text-amber-300 font-bold text-[11px] hover:bg-slate-800 transition">01. Commercial</button>
+            <button type="button" onclick="switchIframeCapability(1)" class="px-2 py-2 rounded-lg bg-slate-200 text-slate-800 font-bold text-[11px] hover:bg-slate-300 transition">02. Stonework</button>
+            <button type="button" onclick="switchIframeCapability(2)" class="px-2 py-2 rounded-lg bg-slate-200 text-slate-800 font-bold text-[11px] hover:bg-slate-300 transition">03. Residential</button>
+          </div>
+        </div>
+
+        <!-- Logged Revision Items for Current Section / Full Site -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+              <i class="fa-solid fa-thumbtack text-red-600 mr-1.5"></i> Selected Revision Notes
+            </span>
+            <span id="pinned-count-label" class="text-[11px] font-bold text-slate-500">0 items selected</span>
+          </div>
+
+          <div id="pinned-revisions-list" class="space-y-2.5">
+            <div class="p-4 rounded-xl border-2 border-dashed border-slate-200 text-center space-y-1.5">
+              <i class="fa-solid fa-arrow-pointer text-amber-500 text-lg"></i>
+              <p class="text-xs font-semibold text-slate-700">No items clicked yet</p>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Click any text, button, or image on the live website preview to open the comment box and tell us what to change.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 7: REVISION 1 SUBMIT PANEL -->
+        <div id="step7-submit-panel" class="hidden space-y-4">
+          <div class="bg-slate-900 text-white rounded-xl p-4 border-t-4 border-amber-400 space-y-1.5 shadow-md">
+            <div class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+              <i class="fa-solid fa-list-check"></i> Revision 1 Summary
+            </div>
+            <h2 class="font-brand font-black text-lg">Submit Revision 1 Feedback</h2>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              The full <strong>LBM Masonry LLC</strong> site is unlocked on the right—you can still click any item on the page to add more notes before submitting.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-2xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">Your Name *</label>
+                <input type="text" id="sender_name" placeholder="Leo / LBM Masonry LLC" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-base sm:text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">Your Reply-To Email *</label>
+                <input type="email" id="sender_email" value="bugarinmasonryinc@yahoo.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-base sm:text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">General Revision 1 Comments (Optional)</label>
+              <textarea id="f_general_notes" rows="3" placeholder="Any overall notes on layout, colors, photos you're sending, or additions..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-base sm:text-xs focus:border-red-600 outline-none"></textarea>
+            </div>
+
+            <button type="button" id="direct-send-btn" onclick="submitRevision1()" class="w-full bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white font-brand font-black text-xs sm:text-sm py-4 px-5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Submit Revision 1</span>
+            </button>
+
+            <!-- Clean Thank You Confirmation Banner -->
+            <div id="submission-result" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs space-y-1.5">
+              <div id="submission-status-title" class="font-extrabold text-sm text-emerald-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                <span>Thank you for your submission!</span>
+              </div>
+              <p id="submission-status-desc" class="leading-relaxed text-emerald-800">
+                Your Revision 1 notes and selected page comments have been sent directly to NTB Development. We will begin working on these updates shortly!
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sticky Bottom Step Navigation Footer -->
+      <div class="shrink-0 bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3">
+        <button type="button" id="prev-step-btn" onclick="prevStep()" disabled class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs disabled:opacity-40 hover:bg-slate-100 transition inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i> Previous
+        </button>
+
+        <button type="button" id="next-step-btn" onclick="nextStep()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-amber-300 font-brand font-extrabold text-xs py-2.5 px-4 rounded-xl shadow transition inline-flex items-center justify-center gap-2">
+          <span>Next Section</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANE: Interactive Click-to-Select Live Website Preview -->
+    <main id="right-preview-pane" class="flex flex-1 flex-col bg-slate-800 h-full overflow-hidden">
+      <div class="shrink-0 bg-slate-900/95 border-b border-slate-700 px-4 py-2 flex items-center justify-between text-xs text-slate-300 gap-2">
+        <div class="flex items-center gap-2 truncate">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <span id="preview-status-bar" class="font-semibold truncate">Revision 1 • Step 1: Header &amp; Contact — Click any element to comment</span>
+        </div>
+        <span class="text-[11px] text-amber-300 font-bold hidden xl:inline shrink-0">
+          <i class="fa-solid fa-hand-pointer mr-1"></i> Click anything on the page to request a change
+        </span>
+      </div>
+
+      <div class="flex-1 flex items-center justify-center overflow-hidden transition-all duration-300">
+        <iframe id="live-preview-iframe" title="Interactive Revision 1 Website Preview" class="w-full h-full bg-white transition-all duration-300"></iframe>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- =======================================================================
+       WELCOME & HOW-TO POPUP MODAL (Styled in LBM Masonry LLC Brand Colors)
+       ======================================================================= -->
+  <div id="welcome-guide-backdrop" onclick="closeWelcomeGuide()" class="fixed inset-0 bg-[#171615]/80 backdrop-blur-xs z-50 transition-opacity"></div>
+  <div id="welcome-guide-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-[#FDFFEF] text-[#171615] w-full max-w-lg rounded-2xl shadow-2xl border-2 border-[#D0000E]/30 border-t-8 border-t-[#D0000E] overflow-hidden pointer-events-auto">
+      
+      <!-- Modal Header -->
+      <div class="bg-[#871414] text-[#FDFFEF] px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#D0000E]/40">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 border-2 border-[#FDFFEF]/80 bg-[#D0000E] flex items-center justify-center font-brand font-black text-xs tracking-tight text-[#FDFFEF] shrink-0">
+            LBM
+          </div>
+          <div>
+            <span class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#FFE0D1]">
+              LBM Masonry LLC • Revision 1
+            </span>
+            <h2 id="welcome-modal-title" class="font-brand font-black text-base sm:text-lg text-white leading-tight">
+              Welcome to Your Revision 1 Walkthrough
+            </h2>
+          </div>
+        </div>
+        <button type="button" onclick="closeWelcomeGuide()" aria-label="Close Welcome Guide" class="w-8 h-8 rounded-lg bg-[#171615]/30 hover:bg-[#D0000E] text-[#FDFFEF] flex items-center justify-center transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-[#171615]/85 leading-relaxed">
+          This interactive <strong>Revision 1</strong> workspace lets you review your new <strong>LBM Masonry LLC</strong> website section-by-section and tell us directly on the page what you would like updated.
+        </p>
+
+        <div class="bg-[#F4F6DF] border border-[#D0000E]/20 rounded-xl p-4 space-y-3">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#D0000E]">
+            How to Use This Page (3 Simple Steps):
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-[#D0000E] text-[#FDFFEF] font-brand font-black text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div class="text-xs text-[#171615]/90 leading-relaxed">
+              <strong>Click What You Want Changed:</strong> Hover over any headline, paragraph, button, or photo in the live website view and click it to open a comment box.
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-[#D0000E] text-[#FDFFEF] font-brand font-black text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div class="text-xs text-[#171615]/90 leading-relaxed">
+              <strong>Step Through Each Section (1–7):</strong> Use the <strong>Next Section</strong> button (or numbered tabs) to review each area of the site one piece at a time.
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-[#D0000E] text-[#FDFFEF] font-brand font-black text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div class="text-xs text-[#171615]/90 leading-relaxed">
+              <strong>Review Full Site &amp; Submit:</strong> On <strong>Step 7</strong>, view your entire site with all pinned notes and click <strong>Submit Revision 1</strong> to send your feedback straight to our team.
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-1 flex items-center justify-between gap-3">
+          <span class="text-[11px] font-semibold text-[#171615]/60">
+            <i class="fa-solid fa-desktop text-[#D0000E] mr-1"></i> Tip: Toggle Desktop &amp; Mobile views in the top bar
+          </span>
+          <button type="button" onclick="closeWelcomeGuide()" class="px-6 py-3 rounded-xl bg-[#D0000E] hover:bg-[#871414] text-[#FDFFEF] font-brand font-extrabold text-xs uppercase tracking-wider shadow-md transition shrink-0">
+            Start Revision 1 <i class="fa-solid fa-arrow-right ml-1.5"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       CLICK-TO-COMMENT DIALOG MODAL
+       Opens whenever the user clicks an element inside the live view
+       ======================================================================= -->
+  <div id="comment-dialog-backdrop" onclick="closeCommentDialog()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <div id="comment-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border-2 border-slate-900 overflow-hidden pointer-events-auto">
+      <!-- Dialog Header -->
+      <div class="bg-slate-950 text-white px-5 py-4 flex items-center justify-between border-b-2 border-amber-400">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </span>
+          <div>
+            <div id="dialog-section-tag" class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Revision 1 • Selected Element</div>
+            <h3 id="dialog-title" class="font-brand font-black text-base text-white">Request a Change</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeCommentDialog()" aria-label="Close Dialog" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Dialog Body -->
+      <div class="p-5 space-y-4">
+        <div class="bg-slate-100 border border-slate-200 rounded-xl p-3 space-y-1">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Selected Item on Page (<span id="dialog-element-type">Text</span>):</div>
+          <p id="dialog-selected-preview" class="text-xs font-semibold text-slate-800 line-clamp-3 italic"></p>
+        </div>
+
+        <div>
+          <label for="dialog-comment-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1.5">
+            What needs to be changed here? *
+          </label>
+          <textarea id="dialog-comment-input" rows="4" placeholder="Describe what you'd like updated (e.g., change wording to..., swap this photo, adjust button text, etc.)..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-base sm:text-sm focus:border-red-600 focus:ring-2 focus:ring-red-600/20 outline-none"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" id="dialog-delete-btn" onclick="deleteCurrentDialogNote()" class="hidden px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-trash-can"></i> Remove Note
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeCommentDialog()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100 transition">
+              Cancel
+            </button>
+            <button type="button" onclick="saveCommentDialog()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white font-brand font-extrabold text-xs shadow transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-check"></i> Save Revision Note
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_TEMPLATE_HTML = "<!DOCTYPE html>\n<html lang=\"en\" class=\"scroll-smooth\" data-ntb-author=\"NTB Development\" data-ntb-sig=\"NTB-DEV-F4303B997634D82E4A3FD5EF\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n  <meta name=\"author\" content=\"NTB Development\" />\n  <meta name=\"generator\" content=\"NTB Development Custom Static Build\" />\n  <meta name=\"dcterms.creator\" content=\"NTB Development\" />\n  <meta name=\"dcterms.rights\" content=\"Architecture &amp; Source Code by NTB Development | Licensed to LBM Masonry LLC\" />\n  <meta name=\"ntb-inquiry\" content=\"If you need a website developed, please fill out this form: https://form.jotform.com/263145075701048\" />\n  <meta name=\"ntb-signature\" content=\"NTB-DEV-F4303B997634D82E4A3FD5EF\" />\n  <title>LBM Masonry LLC | Architectural Brick, Block & Stone | Lafayette, IN<\/title>\n  <meta name=\"description\" content=\"LBM Masonry LLC provides precision commercial and residential brick, block, and stonework across Lafayette and the Indiana Midwest since 2019.\" />\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n  <link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap\" rel=\"stylesheet\" />\n\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css\" />\n\n  <script src=\"https://cdn.tailwindcss.com\"><\/script>\n  <script>tailwind.config = {\n  theme: {\n    extend: {\n      colors: {\n        brand: {\n          red: '#D0000E',\n          crimson: '#871414',\n          cream: '#FDFFEF',\n          parchment: '#F4F6DF',\n          sand: '#FFE0D1',\n          ink: '#171615',\n        }\n      },\n      fontFamily: {\n        display: ['\"Space Grotesk\"', 'sans-serif'],\n        serif: ['\"Cormorant Garamond\"', 'serif'],\n        sans: ['\"Plus Jakarta Sans\"', 'sans-serif'],\n      }\n    }\n  }\n};\n<\/script>\n  <style>html, body {\n  max-width: 100%;\n  overflow-x: hidden;\n}\n\nhtml.nav-drawer-open,\nbody.nav-drawer-open {\n  overflow: hidden !important;\n  overscroll-behavior: none !important;\n}\n\n#site-nav-drawer.drawer-open {\n  transform: translateX(0);\n}\n\n#site-nav-backdrop.backdrop-open {\n  opacity: 1;\n  pointer-events: auto;\n}\n\n.masonry-lines {\n  background-image:\n    linear-gradient(to bottom, rgba(208, 0, 14, 0.06) 1px, transparent 1px);\n  background-size: 100% 36px;\n}\n\n.no-scrollbar::-webkit-scrollbar {\n  display: none;\n}\n\n.no-scrollbar {\n  -ms-overflow-style: none;\n  scrollbar-width: none;\n}\n<\/style>\n<\/head>\n<body class=\"bg-brand-cream text-brand-ink font-sans antialiased selection:bg-brand-red selection:text-white pb-24 lg:pb-0\">\n\n  <div id=\"top\" class=\"relative lg:min-h-screen flex flex-col bg-brand-cream border-b-2 border-brand-red/20\">\n\n    <header class=\"w-full z-40 border-b border-brand-red/15 bg-brand-cream/95 backdrop-blur-md sticky top-0\">\n      <div class=\"max-w-[1400px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3\">\n\n        <a href=\"#top\" class=\"flex items-center gap-2.5 sm:gap-3.5 group min-w-0\">\n          <div class=\"w-10 h-10 sm:w-11 sm:h-11 shrink-0 border-2 border-brand-red flex items-center justify-center font-serif font-bold text-sm sm:text-base tracking-tight text-brand-red group-hover:bg-brand-red group-hover:text-brand-cream transition\">\n            LBM\n          <\/div>\n          <div class=\"truncate\">\n            <div class=\"font-display font-bold text-base sm:text-lg tracking-tight text-brand-ink leading-none truncate\">\n              LBM MASONRY <span class=\"text-brand-red\">LLC<\/span>\n            <\/div>\n            <div class=\"text-[10px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.2em] uppercase text-brand-ink/60 mt-1 truncate\">\n              Lafayette, Indiana \u2022 Est. 2019\n            <\/div>\n          <\/div>\n        <\/a>\n\n        <nav class=\"hidden xl:flex items-center gap-1 bg-brand-parchment border border-brand-red/20 rounded-full px-2 py-1.5 text-xs font-semibold tracking-wide uppercase shrink-0\" aria-label=\"Primary Navigation\">\n          <a href=\"#craft\" class=\"whitespace-nowrap px-4 py-1.5 rounded-full text-brand-ink hover:bg-brand-red hover:text-white transition\">Craft &amp; Story<\/a>\n          <a href=\"#capabilities\" class=\"whitespace-nowrap px-4 py-1.5 rounded-full text-brand-ink hover:bg-brand-red hover:text-white transition\">Capabilities<\/a>\n          <a href=\"#field-reel\" class=\"whitespace-nowrap px-4 py-1.5 rounded-full text-brand-ink hover:bg-brand-red hover:text-white transition\">Field Showcase<\/a>\n          <a href=\"#questions\" class=\"whitespace-nowrap px-4 py-1.5 rounded-full text-brand-ink hover:bg-brand-red hover:text-white transition\">FAQ<\/a>\n        <\/nav>\n\n        <div class=\"flex items-center gap-2 sm:gap-3 shrink-0\">\n          <a href=\"tel:7653378144\" class=\"hidden md:inline-flex whitespace-nowrap items-center gap-2 text-sm font-display font-bold text-brand-ink hover:text-brand-red transition\">\n            <span class=\"w-8 h-8 rounded-full bg-brand-parchment border border-brand-red/25 flex items-center justify-center text-brand-red text-xs shrink-0\">\n              <i class=\"fa-solid fa-phone\"><\/i>\n            <\/span>\n            <span>(765) 337-8144<\/span>\n          <\/a>\n          <button onclick=\"openEstimateDrawer()\" class=\"hidden sm:inline-flex whitespace-nowrap px-4 sm:px-5 py-2.5 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-widest hover:bg-brand-crimson transition shadow-sm\">\n            Start a Bid / Quote\n          <\/button>\n\n          <a href=\"tel:7653378144\" aria-label=\"Call LBM Masonry LLC\" class=\"sm:hidden w-10 h-10 border border-brand-red/30 bg-brand-parchment text-brand-red flex items-center justify-center shrink-0\">\n            <i class=\"fa-solid fa-phone text-sm\"><\/i>\n          <\/a>\n          <button id=\"site-nav-toggle\" onclick=\"toggleSiteNavDrawer()\" aria-label=\"Open Navigation Menu\" aria-expanded=\"false\" class=\"xl:hidden w-10 h-10 border border-brand-ink/20 bg-brand-parchment/70 hover:bg-brand-red hover:text-brand-cream hover:border-brand-red flex items-center justify-center text-brand-ink transition shrink-0\">\n            <i id=\"site-nav-icon\" class=\"fa-solid fa-bars text-lg\"><\/i>\n          <\/button>\n        <\/div>\n      <\/div>\n    <\/header>\n\n    <div class=\"flex-1 max-w-[1400px] w-full mx-auto grid lg:grid-cols-12\">\n\n      <div class=\"lg:col-span-7 px-5 sm:px-10 lg:px-14 py-10 sm:py-14 lg:py-20 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-brand-red/15 masonry-lines\">\n        <div class=\"space-y-5 sm:space-y-7 max-w-2xl\">\n          <div class=\"inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-brand-red\">\n            <span class=\"w-6 sm:w-8 h-[2px] bg-brand-red shrink-0\"><\/span>\n            <span>Commercial &amp; Residential Masonry<\/span>\n          <\/div>\n\n          <h1 class=\"font-serif font-bold text-[2.65rem] leading-[1.03] sm:text-6xl lg:text-[4.5rem] text-brand-ink tracking-tight\">\n            Precision <span class=\"italic text-brand-red\">Brick, Block<\/span> &amp; Architectural Stone.\n          <\/h1>\n\n          <p class=\"text-[15px] sm:text-lg text-brand-ink/80 leading-relaxed max-w-xl\">\n            Serving general contractors, builders, and homeowners across Lafayette and the Indiana Midwest since 2019. Built with structural integrity, clean mortar lines, and an uncompromising commitment to excellence.\n          <\/p>\n\n          <div class=\"flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1\">\n            <button onclick=\"openEstimateDrawer()\" class=\"w-full sm:w-auto justify-center px-7 py-4 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-[0.18em] hover:bg-brand-crimson transition inline-flex items-center gap-3 shadow-md\">\n              Request Project Estimate <i class=\"fa-solid fa-arrow-up-right-from-square\"><\/i>\n            <\/button>\n            <a href=\"#field-reel\" class=\"w-full sm:w-auto justify-center px-7 py-4 border border-brand-ink/30 text-brand-ink font-display font-bold text-xs uppercase tracking-[0.18em] hover:border-brand-red hover:text-brand-red transition inline-flex items-center gap-2.5\">\n              <i class=\"fa-solid fa-play text-brand-red\"><\/i> Watch Field Reel\n            <\/a>\n          <\/div>\n        <\/div>\n\n        <div class=\"grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-8 sm:pt-12 mt-8 sm:mt-12 border-t border-brand-red/20\">\n          <div class=\"flex sm:block items-baseline justify-between border-b sm:border-b-0 border-brand-red/10 pb-2.5 sm:pb-0\">\n            <div class=\"text-[11px] font-bold uppercase tracking-widest text-brand-red\">01 / Structural<\/div>\n            <div class=\"font-display font-bold text-base sm:text-lg text-brand-ink sm:mt-1\">CMU &amp; Load Block<\/div>\n          <\/div>\n          <div class=\"flex sm:block items-baseline justify-between border-b sm:border-b-0 border-brand-red/10 pb-2.5 sm:pb-0\">\n            <div class=\"text-[11px] font-bold uppercase tracking-widest text-brand-red\">02 / Exterior<\/div>\n            <div class=\"font-display font-bold text-base sm:text-lg text-brand-ink sm:mt-1\">Custom Brickwork<\/div>\n          <\/div>\n          <div class=\"flex sm:block items-baseline justify-between\">\n            <div class=\"text-[11px] font-bold uppercase tracking-widest text-brand-red\">03 / Detail<\/div>\n            <div class=\"font-display font-bold text-base sm:text-lg text-brand-ink sm:mt-1\">Natural &amp; Veneer Stone<\/div>\n          <\/div>\n        <\/div>\n      <\/div>\n\n      <div class=\"lg:col-span-5 relative h-[360px] sm:h-[460px] lg:h-auto lg:min-h-full bg-brand-crimson overflow-hidden group\">\n        <img\n          src=\"https://static.wixstatic.com/media/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg/v1/fill/w_1000,h_1300,al_c,q_85,enc_avif,quality_auto/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg\"\n          alt=\"Brick Construction Craftsmanship by LBM Masonry LLC\"\n          class=\"w-full h-full object-cover object-center group-hover:scale-105 transition duration-700\"\n        />\n        <div class=\"absolute inset-0 bg-gradient-to-t from-brand-ink/85 via-transparent to-brand-crimson/20\"><\/div>\n\n        <div class=\"absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-brand-cream/95 backdrop-blur-md p-4 sm:p-5 border-l-4 border-brand-red shadow-xl\">\n          <div class=\"flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-red mb-1\">\n            <span>Lafayette, IN Headquarters<\/span>\n            <span>Est. 2019<\/span>\n          <\/div>\n          <p class=\"font-serif italic text-lg sm:text-xl font-bold text-brand-ink leading-snug\">\n            \u201cCommitted to Excellence in every course we lay.\u201d\n          <\/p>\n        <\/div>\n      <\/div>\n    <\/div>\n  <\/div>\n\n  <div class=\"bg-brand-red text-brand-cream py-3.5 px-4 sm:px-8 border-b border-brand-crimson\">\n    <div class=\"max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center justify-between gap-2.5 sm:gap-4 text-[11px] sm:text-xs font-display font-bold uppercase tracking-[0.15em] sm:tracking-[0.18em]\">\n      <span><i class=\"fa-solid fa-diamond text-[8px] mr-2 text-brand-sand\"><\/i> Commercial Masonry Subcontracting<\/span>\n      <span><i class=\"fa-solid fa-diamond text-[8px] mr-2 text-brand-sand\"><\/i> Residential Brick &amp; Stone<\/span>\n      <span><i class=\"fa-solid fa-diamond text-[8px] mr-2 text-brand-sand\"><\/i> Structural CMU Block<\/span>\n      <span><i class=\"fa-solid fa-diamond text-[8px] mr-2 text-brand-sand\"><\/i> Lafayette &amp; Indiana Midwest<\/span>\n    <\/div>\n  <\/div>\n\n  <section id=\"craft\" class=\"py-14 sm:py-20 lg:py-28 bg-brand-cream\">\n    <div class=\"max-w-[1400px] mx-auto px-5 sm:px-10\">\n      <div class=\"grid lg:grid-cols-12 gap-10 lg:gap-12 items-center\">\n\n        <div class=\"lg:col-span-6 relative order-2 lg:order-1\">\n          <div class=\"grid grid-cols-12 gap-3 sm:gap-4 items-end\">\n            <div class=\"col-span-7 overflow-hidden border border-brand-red/20 shadow-lg bg-brand-parchment\">\n              <img\n                src=\"https://static.wixstatic.com/media/95f186_655b5e91757c45dfa3573ad5bbcdd465~mv2.jpeg/v1/fill/w_800,h_1050,al_c,q_85,enc_avif,quality_auto/95f186_655b5e91757c45dfa3573ad5bbcdd465~mv2.jpeg\"\n                alt=\"LBM Masonry LLC Exterior Brickwork\"\n                class=\"w-full h-[270px] sm:h-[380px] lg:h-[430px] object-cover hover:scale-105 transition duration-500\"\n              />\n            <\/div>\n            <div class=\"col-span-5 space-y-3 sm:space-y-4\">\n              <div class=\"bg-brand-parchment border border-brand-red/25 p-3.5 sm:p-5\">\n                <div class=\"font-serif italic text-2xl sm:text-3xl font-bold text-brand-red leading-none\">2019<\/div>\n                <div class=\"text-[10px] sm:text-xs font-bold uppercase tracking-wider text-brand-ink mt-1.5\">Founded in Lafayette, IN<\/div>\n              <\/div>\n              <div class=\"overflow-hidden border border-brand-red/20 shadow-lg\">\n                <img\n                  src=\"https://static.wixstatic.com/media/95f186_25aa290e0baf4b8ea37cecd7251c78f4~mv2.jpeg/v1/fill/w_650,h_850,al_c,q_85,enc_avif,quality_auto/95f186_25aa290e0baf4b8ea37cecd7251c78f4~mv2.jpeg\"\n                  alt=\"LBM Masonry LLC Stone and Brick Detail\"\n                  class=\"w-full h-[185px] sm:h-[260px] lg:h-[300px] object-cover hover:scale-105 transition duration-500\"\n                />\n              <\/div>\n            <\/div>\n          <\/div>\n        <\/div>\n\n        <div class=\"lg:col-span-6 lg:pl-8 space-y-5 sm:space-y-6 order-1 lg:order-2\">\n          <div class=\"text-xs font-bold uppercase tracking-[0.22em] text-brand-red\">\n            About LBM Masonry LLC\n          <\/div>\n          <h2 class=\"font-serif font-bold text-3xl sm:text-5xl text-brand-ink leading-[1.08]\">\n            A Midwest Masonry Partner Built on <span class=\"italic text-brand-red\">Lasting Relationships.<\/span>\n          <\/h2>\n          <p class=\"text-[15px] sm:text-lg text-brand-ink/80 leading-relaxed\">\n            Welcome to LBM Masonry LLC Headquartered on Old U.S. 231 in Lafayette, we deliver high-precision masonry services for both commercial builders and residential homeowners throughout the Indiana Midwest.\n          <\/p>\n          <p class=\"text-sm sm:text-base text-brand-ink/75 leading-relaxed\">\n            Our experienced crew specializes in block, brick, and stonework\u2014bringing strict attention to detail, job-site safety, and reliable scheduling to every project. Since opening our doors in 2019, our reputation has grown through repeat general contractor partnerships and satisfied homeowners.\n          <\/p>\n\n          <div class=\"grid sm:grid-cols-2 gap-5 pt-4 border-t border-brand-red/15\">\n            <div>\n              <h3 class=\"font-display font-bold text-sm uppercase tracking-wider text-brand-red\">Commercial Reliability<\/h3>\n              <p class=\"text-sm text-brand-ink/75 mt-1\">Accurate blueprint takeoffs, coordinated material staging, and crew throughput that keeps your build on schedule.<\/p>\n            <\/div>\n            <div>\n              <h3 class=\"font-display font-bold text-sm uppercase tracking-wider text-brand-red\">Residential Craftsmanship<\/h3>\n              <p class=\"text-sm text-brand-ink/75 mt-1\">Clean mortar tooling, weather-tight flashing, and architectural stone or brick finishes tailored to your home.<\/p>\n            <\/div>\n          <\/div>\n\n          <div class=\"pt-2\">\n            <button onclick=\"openEstimateDrawer()\" class=\"inline-flex items-center gap-2 font-display font-bold text-xs uppercase tracking-[0.18em] text-brand-red border-b-2 border-brand-red pb-1.5 hover:text-brand-crimson hover:border-brand-crimson transition\">\n              Discuss Your Upcoming Project <i class=\"fa-solid fa-arrow-right\"><\/i>\n            <\/button>\n          <\/div>\n        <\/div>\n      <\/div>\n    <\/div>\n  <\/section>\n\n  <section id=\"capabilities\" class=\"py-14 sm:py-20 lg:py-28 bg-brand-parchment border-y border-brand-red/20\">\n    <div class=\"max-w-[1400px] mx-auto px-5 sm:px-10\">\n      <div class=\"flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14\">\n        <div>\n          <span class=\"text-xs font-bold uppercase tracking-[0.22em] text-brand-red\">Our Specialties<\/span>\n          <h2 class=\"font-serif font-bold text-3xl sm:text-5xl text-brand-ink mt-2\">\n            Core Masonry Capabilities\n          <\/h2>\n        <\/div>\n        <p class=\"text-sm sm:text-base text-brand-ink/75 max-w-md\">\n          Tap a division below to inspect our scope of work across commercial, residential, and restoration projects.\n        <\/p>\n      <\/div>\n\n      <div class=\"flex lg:hidden gap-2 overflow-x-auto no-scrollbar pb-4 mb-2\" id=\"mobile-cap-pills\">\n        <button data-cap=\"0\" class=\"mobile-cap-pill shrink-0 px-4 py-2.5 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-wider shadow-sm transition\">\n          01. Commercial Brick &amp; Block\n        <\/button>\n        <button data-cap=\"1\" class=\"mobile-cap-pill shrink-0 px-4 py-2.5 bg-brand-cream text-brand-ink border border-brand-red/25 font-display font-bold text-xs uppercase tracking-wider transition\">\n          02. Custom Stonework\n        <\/button>\n        <button data-cap=\"2\" class=\"mobile-cap-pill shrink-0 px-4 py-2.5 bg-brand-cream text-brand-ink border border-brand-red/25 font-display font-bold text-xs uppercase tracking-wider transition\">\n          03. Residential &amp; Repairs\n        <\/button>\n      <\/div>\n\n      <div class=\"grid lg:grid-cols-12 gap-8 items-stretch\">\n\n        <div class=\"hidden lg:flex lg:col-span-5 flex-col justify-between gap-3\" id=\"capability-tabs\">\n          <button data-cap=\"0\" class=\"cap-tab active text-left p-6 border-l-4 border-brand-red bg-brand-cream shadow-md transition\">\n            <div class=\"flex items-center justify-between\">\n              <span class=\"text-xs font-bold uppercase tracking-widest text-brand-red\">01 \u2022 Commercial Subcontracting<\/span>\n              <i class=\"fa-solid fa-arrow-right text-brand-red\"><\/i>\n            <\/div>\n            <h3 class=\"font-display font-bold text-2xl text-brand-ink mt-1.5\">Commercial Brick &amp; CMU Block<\/h3>\n            <p class=\"text-sm text-brand-ink/70 mt-1\">Structural concrete masonry units, commercial facades &amp; retail builds.<\/p>\n          <\/button>\n\n          <button data-cap=\"1\" class=\"cap-tab text-left p-6 border-l-4 border-transparent bg-brand-cream/55 hover:bg-brand-cream transition\">\n            <div class=\"flex items-center justify-between\">\n              <span class=\"text-xs font-bold uppercase tracking-widest text-brand-ink/60\">02 \u2022 Architectural Finishes<\/span>\n              <i class=\"fa-solid fa-arrow-right text-brand-ink/40\"><\/i>\n            <\/div>\n            <h3 class=\"font-display font-bold text-2xl text-brand-ink mt-1.5\">Custom Stonework &amp; Veneers<\/h3>\n            <p class=\"text-sm text-brand-ink/70 mt-1\">Natural limestone, fieldstone, cultured stone facades &amp; fireplaces.<\/p>\n          <\/button>\n\n          <button data-cap=\"2\" class=\"cap-tab text-left p-6 border-l-4 border-transparent bg-brand-cream/55 hover:bg-brand-cream transition\">\n            <div class=\"flex items-center justify-between\">\n              <span class=\"text-xs font-bold uppercase tracking-widest text-brand-ink/60\">03 \u2022 Homeowners &amp; Preservation<\/span>\n              <i class=\"fa-solid fa-arrow-right text-brand-ink/40\"><\/i>\n            <\/div>\n            <h3 class=\"font-display font-bold text-2xl text-brand-ink mt-1.5\">Residential Masonry &amp; Repairs<\/h3>\n            <p class=\"text-sm text-brand-ink/70 mt-1\">New home brick exteriors, chimney rebuilds, tuckpointing &amp; hardscapes.<\/p>\n          <\/button>\n        <\/div>\n\n        <div class=\"lg:col-span-7 bg-brand-cream border border-brand-red/20 shadow-xl flex flex-col justify-between overflow-hidden\">\n          <div class=\"grid md:grid-cols-12 flex-1\">\n            <div class=\"md:col-span-5 relative h-56 sm:h-72 md:h-auto md:min-h-[260px]\">\n              <img\n                id=\"cap-image\"\n                src=\"https://static.wixstatic.com/media/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg/v1/fill/w_800,h_900,al_c,q_85,enc_avif,quality_auto/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg\"\n                alt=\"Masonry Specialty\"\n                class=\"w-full h-full object-cover\"\n              />\n              <div class=\"absolute top-3 left-3 bg-brand-red text-brand-cream text-[10px] font-bold uppercase tracking-widest px-2.5 py-1\">\n                Indiana Midwest\n              <\/div>\n            <\/div>\n\n            <div class=\"md:col-span-7 p-6 sm:p-9 flex flex-col justify-between\">\n              <div>\n                <span id=\"cap-tag\" class=\"text-xs font-bold uppercase tracking-[0.2em] text-brand-red\">Commercial Division<\/span>\n                <h3 id=\"cap-title\" class=\"font-serif font-bold text-2xl sm:text-3xl text-brand-ink mt-1.5\">Commercial Brick &amp; CMU Block<\/h3>\n                <p id=\"cap-desc\" class=\"text-sm sm:text-base text-brand-ink/80 leading-relaxed mt-3\">\n                  We partner with general contractors across Lafayette and Central Indiana to deliver structural CMU block walls, fire-rated partitions, and architectural brick veneers that pass inspection the first time.\n                <\/p>\n\n                <ul id=\"cap-bullets\" class=\"mt-5 space-y-2.5 text-sm font-medium text-brand-ink\">\n                  <li class=\"flex items-start gap-2.5\"><i class=\"fa-solid fa-square-check text-brand-red mt-1\"><\/i> <span>Structural CMU Block &amp; Grouted Walls<\/span><\/li>\n                  <li class=\"flex items-start gap-2.5\"><i class=\"fa-solid fa-square-check text-brand-red mt-1\"><\/i> <span>Commercial Face Brick &amp; Architectural Veneers<\/span><\/li>\n                  <li class=\"flex items-start gap-2.5\"><i class=\"fa-solid fa-square-check text-brand-red mt-1\"><\/i> <span>Blueprint Plan Review &amp; Timely Bid Turnaround<\/span><\/li>\n                <\/ul>\n              <\/div>\n\n              <div class=\"pt-6 mt-6 border-t border-brand-red/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3\">\n                <button id=\"cap-cta-btn\" onclick=\"openEstimateDrawer('Commercial Brick & CMU Block')\" class=\"w-full sm:w-auto text-center px-6 py-3.5 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-widest hover:bg-brand-crimson transition\">\n                  Request Bid for This Service\n                <\/button>\n                <a href=\"tel:7653378144\" class=\"text-center sm:text-left text-xs font-bold uppercase tracking-wider text-brand-ink hover:text-brand-red py-1\">\n                  Or Call (765) 337-8144\n                <\/a>\n              <\/div>\n            <\/div>\n          <\/div>\n        <\/div>\n      <\/div>\n    <\/div>\n  <\/section>\n\n  <section id=\"field-reel\" class=\"py-14 sm:py-20 lg:py-28 bg-brand-crimson text-brand-cream\">\n    <div class=\"max-w-[1400px] mx-auto px-5 sm:px-10\">\n      <div class=\"grid lg:grid-cols-12 gap-8 lg:gap-10 items-center\">\n        <div class=\"lg:col-span-5 space-y-4 sm:space-y-5\">\n          <div class=\"inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-brand-sand\">\n            <i class=\"fa-solid fa-video\"><\/i> On-Site Execution\n          <\/div>\n          <h2 class=\"font-serif font-bold text-3xl sm:text-5xl text-white leading-tight\">\n            See Our Crew in Action on the Job Site.\n          <\/h2>\n          <p class=\"text-brand-cream/85 text-sm sm:text-base leading-relaxed\">\n            Every project starts with careful layout, level courses, and durable mortar mixes engineered for Indiana's four-season climate.\n          <\/p>\n          <div class=\"pt-2 space-y-3 text-sm text-brand-parchment\">\n            <div class=\"flex items-start gap-3\">\n              <span class=\"w-6 h-6 rounded-full bg-brand-red flex items-center justify-center text-xs font-bold shrink-0 mt-0.5\">1<\/span>\n              <span>On-site measurement, blueprint review &amp; clear pricing<\/span>\n            <\/div>\n            <div class=\"flex items-start gap-3\">\n              <span class=\"w-6 h-6 rounded-full bg-brand-red flex items-center justify-center text-xs font-bold shrink-0 mt-0.5\">2<\/span>\n              <span>Clean staging &amp; precision brick, block, or stone installation<\/span>\n            <\/div>\n            <div class=\"flex items-start gap-3\">\n              <span class=\"w-6 h-6 rounded-full bg-brand-red flex items-center justify-center text-xs font-bold shrink-0 mt-0.5\">3<\/span>\n              <span>Final walkthrough to ensure 100% customer satisfaction<\/span>\n            <\/div>\n          <\/div>\n        <\/div>\n\n        <div class=\"lg:col-span-7\">\n          <div class=\"border-2 border-brand-cream/25 shadow-2xl bg-brand-ink overflow-hidden\">\n            <div class=\"aspect-video\">\n              <video\n                class=\"w-full h-full object-cover\"\n                controls\n                muted\n                loop\n                playsinline\n                poster=\"https://static.wixstatic.com/media/11062b_07d556f3b23f443dbe3998dbab53f116f000.jpg/v1/fill/w_950,h_624,al_c,q_85,enc_avif,quality_auto/11062b_07d556f3b23f443dbe3998dbab53f116f000.jpg\"\n                src=\"https://video.wixstatic.com/video/11062b_07d556f3b23f443dbe3998dbab53f116/480p/mp4/file.mp4\"\n              ><\/video>\n            <\/div>\n          <\/div>\n        <\/div>\n      <\/div>\n    <\/div>\n  <\/section>\n\n  <section id=\"questions\" class=\"py-14 sm:py-20 lg:py-28 bg-brand-cream\">\n    <div class=\"max-w-[1400px] mx-auto px-5 sm:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14\">\n\n      <div class=\"lg:col-span-7\">\n        <span class=\"text-xs font-bold uppercase tracking-[0.22em] text-brand-red\">Common Inquiries<\/span>\n        <h2 class=\"font-serif font-bold text-3xl sm:text-4xl text-brand-ink mt-2 mb-6 sm:mb-8\">Frequently Asked Questions<\/h2>\n\n        <div class=\"divide-y divide-brand-red/20 border-y border-brand-red/20\">\n          <div class=\"py-4 sm:py-5\">\n            <button class=\"faq-trigger w-full flex items-center justify-between text-left font-display font-bold text-base sm:text-lg text-brand-ink hover:text-brand-red transition gap-4\">\n              <span>Do you handle both commercial subcontracting and residential jobs?<\/span>\n              <span class=\"text-brand-red text-xl font-normal shrink-0\">+<\/span>\n            <\/button>\n            <div class=\"faq-panel hidden pt-3 text-sm sm:text-base text-brand-ink/80 leading-relaxed\">\n              Yes. LBM Masonry LLC serves commercial general contractors with structural CMU block and brick veneer packages, as well as residential homeowners seeking custom stonework, brick exteriors, chimneys, and repairs.\n            <\/div>\n          <\/div>\n\n          <div class=\"py-4 sm:py-5\">\n            <button class=\"faq-trigger w-full flex items-center justify-between text-left font-display font-bold text-base sm:text-lg text-brand-ink hover:text-brand-red transition gap-4\">\n              <span>Where is LBM Masonry LLC located and what areas do you cover?<\/span>\n              <span class=\"text-brand-red text-xl font-normal shrink-0\">+<\/span>\n            <\/button>\n            <div class=\"faq-panel hidden pt-3 text-sm sm:text-base text-brand-ink/80 leading-relaxed\">\n              Our office is located at 3314 Old U.S. 231, Lafayette, IN 47909. We serve Lafayette, West Lafayette, Tippecanoe County, and communities throughout the Indiana Midwest.\n            <\/div>\n          <\/div>\n\n          <div class=\"py-4 sm:py-5\">\n            <button class=\"faq-trigger w-full flex items-center justify-between text-left font-display font-bold text-base sm:text-lg text-brand-ink hover:text-brand-red transition gap-4\">\n              <span>How can I send plans or request an estimate?<\/span>\n              <span class=\"text-brand-red text-xl font-normal shrink-0\">+<\/span>\n            <\/button>\n            <div class=\"faq-panel hidden pt-3 text-sm sm:text-base text-brand-ink/80 leading-relaxed\">\n              Tap any \"Request Project Estimate\" button on this page to open our project inquiry drawer, call us directly at <a href=\"tel:7653378144\" class=\"text-brand-red font-bold underline\">(765) 337-8144<\/a>, or email blueprints and project details to <a href=\"mailto:bugarinmasonryinc@yahoo.com\" class=\"text-brand-red font-bold underline\">bugarinmasonryinc@yahoo.com<\/a>.\n            <\/div>\n          <\/div>\n        <\/div>\n      <\/div>\n\n      <div id=\"contact-band\" class=\"lg:col-span-5\">\n        <div class=\"bg-brand-parchment border-2 border-brand-red/25 p-6 sm:p-10 space-y-5 sm:space-y-6\">\n          <div class=\"text-xs font-bold uppercase tracking-[0.22em] text-brand-red\">Direct Contact<\/div>\n          <h3 class=\"font-serif font-bold text-3xl sm:text-4xl text-brand-ink leading-tight\">\n            Ready to Schedule Your Masonry Project?\n          <\/h3>\n          <p class=\"text-sm text-brand-ink/80 leading-relaxed\">\n            Reach our Lafayette office by phone, email, or submit your project scope online for a prompt response.\n          <\/p>\n\n          <div class=\"space-y-4 pt-1 text-sm\">\n            <a href=\"tel:7653378144\" class=\"flex items-center gap-3.5 font-display font-bold text-lg text-brand-ink hover:text-brand-red transition py-1\">\n              <i class=\"fa-solid fa-phone text-brand-red w-5\"><\/i>\n              (765) 337-8144\n            <\/a>\n            <a href=\"mailto:bugarinmasonryinc@yahoo.com\" class=\"flex items-center gap-3.5 font-semibold text-brand-ink hover:text-brand-red transition break-all py-1\">\n              <i class=\"fa-solid fa-envelope text-brand-red w-5 shrink-0\"><\/i>\n              <span>bugarinmasonryinc@yahoo.com<\/span>\n            <\/a>\n            <div class=\"flex items-start gap-3.5 text-brand-ink/85 py-1\">\n              <i class=\"fa-solid fa-location-dot text-brand-red w-5 mt-1 shrink-0\"><\/i>\n              <span>3314 Old U.S. 231, Lafayette, IN 47909, United States<\/span>\n            <\/div>\n          <\/div>\n\n          <button onclick=\"openEstimateDrawer()\" class=\"w-full py-4 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-[0.18em] hover:bg-brand-crimson transition shadow-md\">\n            Open Project Estimate Form\n          <\/button>\n        <\/div>\n      <\/div>\n    <\/div>\n  <\/section>\n\n  <footer class=\"bg-brand-ink text-brand-cream py-12 sm:py-14 border-t-4 border-brand-red\">\n    <div class=\"max-w-[1400px] mx-auto px-5 sm:px-10 grid md:grid-cols-12 gap-8 sm:gap-10 items-start\">\n      <div class=\"md:col-span-5 space-y-3\">\n        <div class=\"font-display font-bold text-xl sm:text-2xl tracking-tight text-white\">\n          LBM MASONRY <span class=\"text-brand-red\">LLC<\/span>\n        <\/div>\n        <p class=\"text-sm text-brand-cream/75 max-w-md leading-relaxed\">\n          Commercial &amp; Residential Masonry Subcontractor serving Lafayette and the Indiana Midwest since 2019.\n        <\/p>\n        <p class=\"text-xs text-brand-cream/65 pt-1 leading-relaxed\">\n          3314 Old U.S. 231, Lafayette, IN 47909<br class=\"sm:hidden\" />\n          <span class=\"hidden sm:inline\"> \u2022 <\/span>\n          <a href=\"tel:7653378144\" class=\"underline hover:text-white\">(765) 337-8144<\/a> \u2022\n          <a href=\"mailto:bugarinmasonryinc@yahoo.com\" class=\"underline hover:text-white break-all\">bugarinmasonryinc@yahoo.com<\/a>\n        <\/p>\n      <\/div>\n\n      <div class=\"md:col-span-3 space-y-2 text-sm\">\n        <div class=\"text-xs font-bold uppercase tracking-widest text-brand-sand mb-2.5\">Navigation<\/div>\n        <div class=\"grid grid-cols-2 md:grid-cols-1 gap-2\">\n          <a href=\"#top\" class=\"text-brand-cream/80 hover:text-white py-0.5\">Home<\/a>\n          <a href=\"#craft\" class=\"text-brand-cream/80 hover:text-white py-0.5\">Craft &amp; Story<\/a>\n          <a href=\"#capabilities\" class=\"text-brand-cream/80 hover:text-white py-0.5\">Masonry Specialties<\/a>\n          <a href=\"#field-reel\" class=\"text-brand-cream/80 hover:text-white py-0.5\">Field Showcase<\/a>\n          <a href=\"#questions\" class=\"text-brand-cream/80 hover:text-white py-0.5\">FAQ<\/a>\n        <\/div>\n      <\/div>\n\n      <div class=\"md:col-span-4 space-y-3\">\n        <div class=\"text-xs font-bold uppercase tracking-widest text-brand-sand\">Stay Informed<\/div>\n        <p class=\"text-sm text-brand-cream/75\">Join our newsletter for project updates and seasonal scheduling.<\/p>\n        <form id=\"footer-newsletter\" class=\"flex flex-col sm:flex-row gap-2 sm:gap-0\">\n          <input type=\"email\" required placeholder=\"Enter your email here\" class=\"w-full flex-1 px-4 py-3 bg-brand-cream text-brand-ink text-base sm:text-sm focus:outline-none\" />\n          <button type=\"submit\" class=\"w-full sm:w-auto px-5 py-3 bg-brand-red text-white font-display font-bold text-xs uppercase tracking-wider hover:bg-brand-crimson transition\">\n            Submit\n          <\/button>\n        <\/form>\n        <p id=\"footer-news-msg\" class=\"hidden text-xs font-semibold text-brand-sand\">Thanks for subscribing!<\/p>\n      <\/div>\n    <\/div>\n\n    <div class=\"max-w-[1400px] mx-auto px-5 sm:px-10 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-xs text-brand-cream/55 gap-2 text-center sm:text-left\">\n      <span>\u00a9 2026 LBM Masonry LLC All Rights Reserved.<\/span>\n      <span>Lafayette, Indiana<\/span>\n    <\/div>\n  <\/footer>\n\n  <div id=\"site-nav-backdrop\" onclick=\"toggleSiteNavDrawer(false)\" class=\"fixed inset-0 bg-brand-ink/70 backdrop-blur-xs z-50 opacity-0 pointer-events-none transition-opacity duration-300\" aria-hidden=\"true\"><\/div>\n  <aside id=\"site-nav-drawer\" class=\"fixed inset-y-0 right-0 h-dvh w-full sm:max-w-sm bg-brand-cream text-brand-ink z-50 shadow-2xl sm:border-l-4 border-brand-red transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-6 overflow-y-auto\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Navigation Menu\">\n    <div class=\"space-y-6\">\n      <div class=\"flex items-center justify-between pb-4 border-b border-brand-red/20\">\n        <div class=\"flex items-center gap-3\">\n          <div class=\"w-10 h-10 border-2 border-brand-red flex items-center justify-center font-serif font-bold text-sm tracking-tight text-brand-red\">\n            LBM\n          <\/div>\n          <div>\n            <div class=\"font-display font-bold text-base tracking-tight text-brand-ink leading-none\">\n              LBM MASONRY <span class=\"text-brand-red\">LLC<\/span>\n            <\/div>\n            <div class=\"text-[10px] font-medium tracking-[0.18em] uppercase text-brand-ink/60 mt-1\">\n              Lafayette, Indiana\n            <\/div>\n          <\/div>\n        <\/div>\n        <button type=\"button\" onclick=\"toggleSiteNavDrawer(false)\" aria-label=\"Close Navigation Menu\" class=\"w-10 h-10 border border-brand-ink/20 flex items-center justify-center text-brand-ink hover:bg-brand-red hover:text-white transition shrink-0\">\n          <i class=\"fa-solid fa-xmark text-lg\"><\/i>\n        <\/button>\n      <\/div>\n\n      <nav class=\"divide-y divide-brand-red/15 border-y border-brand-red/15 font-display font-bold text-base\" aria-label=\"Site Sections\">\n        <a href=\"#top\" onclick=\"toggleSiteNavDrawer(false)\" class=\"flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red transition\">\n          <span>Home<\/span>\n          <i class=\"fa-solid fa-arrow-right text-xs text-brand-red\"><\/i>\n        <\/a>\n        <a href=\"#craft\" onclick=\"toggleSiteNavDrawer(false)\" class=\"flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red transition\">\n          <span>Craft &amp; Story<\/span>\n          <i class=\"fa-solid fa-arrow-right text-xs text-brand-red\"><\/i>\n        <\/a>\n        <a href=\"#capabilities\" onclick=\"toggleSiteNavDrawer(false)\" class=\"flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red transition\">\n          <span>Masonry Capabilities<\/span>\n          <i class=\"fa-solid fa-arrow-right text-xs text-brand-red\"><\/i>\n        <\/a>\n        <a href=\"#field-reel\" onclick=\"toggleSiteNavDrawer(false)\" class=\"flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red transition\">\n          <span>Field Showcase<\/span>\n          <i class=\"fa-solid fa-arrow-right text-xs text-brand-red\"><\/i>\n        <\/a>\n        <a href=\"#questions\" onclick=\"toggleSiteNavDrawer(false)\" class=\"flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red transition\">\n          <span>FAQ<\/span>\n          <i class=\"fa-solid fa-arrow-right text-xs text-brand-red\"><\/i>\n        <\/a>\n        <a href=\"#contact-band\" onclick=\"toggleSiteNavDrawer(false)\" class=\"flex items-center justify-between py-3.5 text-brand-ink hover:text-brand-red transition\">\n          <span>Contact &amp; Location<\/span>\n          <i class=\"fa-solid fa-arrow-right text-xs text-brand-red\"><\/i>\n        <\/a>\n      <\/nav>\n    <\/div>\n\n    <div class=\"pt-6 mt-6 border-t border-brand-red/20 space-y-3\">\n      <button type=\"button\" onclick=\"toggleSiteNavDrawer(false); openEstimateDrawer();\" class=\"w-full py-3.5 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-[0.18em] hover:bg-brand-crimson transition shadow-md\">\n        Start a Bid / Quote\n      <\/button>\n      <a href=\"tel:7653378144\" class=\"w-full py-3 border border-brand-ink/25 bg-brand-parchment text-brand-ink font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:border-brand-red hover:text-brand-red transition\">\n        <i class=\"fa-solid fa-phone text-brand-red\"><\/i>\n        <span>(765) 337-8144<\/span>\n      <\/a>\n    <\/div>\n  <\/aside>\n\n  <div id=\"estimate-drawer-backdrop\" onclick=\"closeEstimateDrawer()\" class=\"fixed inset-0 bg-brand-ink/75 backdrop-blur-xs z-50 hidden transition-opacity\"><\/div>\n  <aside id=\"estimate-drawer\" class=\"fixed inset-y-0 right-0 h-dvh w-full sm:max-w-lg bg-brand-cream text-brand-ink z-50 shadow-2xl sm:border-l-4 border-brand-red transform translate-x-full transition-transform duration-300 overflow-y-auto p-5 sm:p-8 flex flex-col justify-between\">\n    <div>\n      <div class=\"flex items-center justify-between pb-4 border-b border-brand-red/20\">\n        <div>\n          <span class=\"text-[11px] font-bold uppercase tracking-widest text-brand-red\">LBM Masonry LLC<\/span>\n          <h3 class=\"font-serif font-bold text-2xl sm:text-3xl text-brand-ink\">Request a Bid or Estimate<\/h3>\n        <\/div>\n        <button onclick=\"closeEstimateDrawer()\" aria-label=\"Close Estimate Form\" class=\"w-10 h-10 border border-brand-ink/20 flex items-center justify-center text-brand-ink hover:bg-brand-red hover:text-white transition shrink-0\">\n          <i class=\"fa-solid fa-xmark text-lg\"><\/i>\n        <\/button>\n      <\/div>\n\n      <form id=\"drawer-quote-form\" class=\"space-y-4 mt-5\">\n        <div>\n          <label class=\"block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1\">Full Name / Company *<\/label>\n          <input type=\"text\" required placeholder=\"Your Name or General Contractor\" class=\"w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none\" />\n        <\/div>\n\n        <div class=\"grid sm:grid-cols-2 gap-3.5\">\n          <div>\n            <label class=\"block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1\">Phone Number *<\/label>\n            <input type=\"tel\" required placeholder=\"(765) 555-0144\" class=\"w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none\" />\n          <\/div>\n          <div>\n            <label class=\"block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1\">Email *<\/label>\n            <input type=\"email\" required placeholder=\"you@example.com\" class=\"w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none\" />\n          <\/div>\n        <\/div>\n\n        <div class=\"grid sm:grid-cols-2 gap-3.5\">\n          <div>\n            <label class=\"block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1\">Masonry Division *<\/label>\n            <select id=\"drawer-service-select\" class=\"w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none\">\n              <option value=\"Commercial Brick & CMU Block\">Commercial Brick &amp; CMU Block<\/option>\n              <option value=\"Custom Stonework & Veneers\">Custom Stonework &amp; Veneers<\/option>\n              <option value=\"Residential Masonry & Repairs\">Residential Masonry &amp; Repairs<\/option>\n              <option value=\"Other Masonry Project\">Other Masonry Project<\/option>\n            <\/select>\n          <\/div>\n          <div>\n            <label class=\"block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1\">Project City *<\/label>\n            <input type=\"text\" required placeholder=\"Lafayette, IN\" class=\"w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none\" />\n          <\/div>\n        <\/div>\n\n        <div>\n          <label class=\"block text-xs font-bold uppercase tracking-wider text-brand-ink/80 mb-1\">Project Scope &amp; Timeline *<\/label>\n          <textarea rows=\"3\" required placeholder=\"Tell us about your block, brick, or stonework scope...\" class=\"w-full px-3.5 py-3 bg-white border border-brand-ink/25 text-base sm:text-sm focus:border-brand-red focus:outline-none\"><\/textarea>\n        <\/div>\n\n        <button type=\"submit\" class=\"w-full py-4 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-[0.18em] hover:bg-brand-crimson transition shadow-md\">\n          Submit Project Inquiry\n        <\/button>\n      <\/form>\n\n      <div id=\"drawer-success-msg\" class=\"hidden mt-4 p-4 bg-brand-parchment border-l-4 border-brand-red text-sm text-brand-ink\">\n        <strong>Inquiry Received!<\/strong> Thank you for contacting LBM Masonry LLC For immediate assistance, call <a href=\"tel:7653378144\" class=\"text-brand-red font-bold underline\">(765) 337-8144<\/a>.\n      <\/div>\n    <\/div>\n\n    <div class=\"pt-5 mt-6 border-t border-brand-red/15 text-xs text-brand-ink/70 flex items-center justify-between\">\n      <span>Direct Line: <a href=\"tel:7653378144\" class=\"font-bold text-brand-ink underline\">(765) 337-8144<\/a><\/span>\n      <span>Lafayette, IN<\/span>\n    <\/div>\n  <\/aside>\n\n  <div class=\"lg:hidden fixed bottom-0 inset-x-0 z-40 bg-brand-ink border-t border-brand-red/40 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] grid grid-cols-2 gap-2.5 shadow-2xl\">\n    <a href=\"tel:7653378144\" class=\"py-3 bg-brand-cream text-brand-ink font-display font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-1.5\">\n      <i class=\"fa-solid fa-phone text-brand-red\"><\/i> (765) 337-8144\n    <\/a>\n    <button onclick=\"openEstimateDrawer()\" class=\"py-3 bg-brand-red text-brand-cream font-display font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-1.5\">\n      Request Quote\n    <\/button>\n  <\/div>\n\n  <script>function toggleSiteNavDrawer(forceState) {\n  const drawer = document.getElementById('site-nav-drawer');\n  const backdrop = document.getElementById('site-nav-backdrop');\n  const toggleBtn = document.getElementById('site-nav-toggle');\n  if (!drawer) return;\n\n  const isOpen = drawer.classList.contains('drawer-open');\n  const shouldOpen = typeof forceState === 'boolean' ? forceState : !isOpen;\n\n  if (shouldOpen) {\n    drawer.classList.add('drawer-open');\n    if (backdrop) backdrop.classList.add('backdrop-open');\n    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');\n    document.documentElement.classList.add('nav-drawer-open');\n    document.body.classList.add('nav-drawer-open');\n  } else {\n    drawer.classList.remove('drawer-open');\n    if (backdrop) backdrop.classList.remove('backdrop-open');\n    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');\n    document.documentElement.classList.remove('nav-drawer-open');\n    document.body.classList.remove('nav-drawer-open');\n  }\n}\n\nwindow.addEventListener('resize', () => {\n  if (window.innerWidth >= 1280) {\n    const drawer = document.getElementById('site-nav-drawer');\n    if (drawer && drawer.classList.contains('drawer-open')) {\n      toggleSiteNavDrawer(false);\n    }\n  }\n});\n\nwindow.addEventListener('keydown', (e) => {\n  if (e.key === 'Escape') {\n    const drawer = document.getElementById('site-nav-drawer');\n    if (drawer && drawer.classList.contains('drawer-open')) {\n      toggleSiteNavDrawer(false);\n    }\n    closeEstimateDrawer();\n  }\n});\n\nconst capabilitiesData = [\n  {\n    tag: 'Commercial Division',\n    title: 'Commercial Brick & CMU Block',\n    desc: 'We partner with general contractors across Lafayette and Central Indiana to deliver structural CMU block walls, fire-rated partitions, and architectural brick veneers that pass inspection the first time.',\n    bullets: [\n      'Structural CMU Block & Grouted Walls',\n      'Commercial Face Brick & Architectural Veneers',\n      'Blueprint Plan Review & Timely Bid Turnaround'\n    ],\n    img: 'https://static.wixstatic.com/media/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg/v1/fill/w_800,h_900,al_c,q_85,enc_avif,quality_auto/11062b_bcb4dee641a142c58b9f1972cd2725b1~mv2.jpeg',\n    serviceValue: 'Commercial Brick & CMU Block'\n  },\n  {\n    tag: 'Architectural Stonework',\n    title: 'Custom Stonework & Veneers',\n    desc: 'Enhance commercial entrances and residential exteriors with hand-fitted natural limestone, fieldstone, and manufactured stone veneers laid with clean, weather-resistant mortar joints.',\n    bullets: [\n      'Full-Bed & Thin Natural / Cultured Stone Veneers',\n      'Custom Interior & Exterior Fireplace Surrounds',\n      'Stone Pillars, Wainscoting & Retaining Walls'\n    ],\n    img: 'https://static.wixstatic.com/media/95f186_655b5e91757c45dfa3573ad5bbcdd465~mv2.jpeg/v1/fill/w_800,h_900,al_c,q_85,enc_avif,quality_auto/95f186_655b5e91757c45dfa3573ad5bbcdd465~mv2.jpeg',\n    serviceValue: 'Custom Stonework & Veneers'\n  },\n  {\n    tag: 'Residential & Restoration',\n    title: 'Residential Masonry & Repairs',\n    desc: 'From new custom home brick exteriors to structural tuckpointing and chimney rebuilds, we protect Indiana homes against freeze-thaw wear with precision color-matched mortar.',\n    bullets: [\n      'New Residential Brick & Block Foundations',\n      'Chimney Rebuilds, Crowns & Flashing Repair',\n      'Tuckpointing, Brick Replacement & Outdoor Living'\n    ],\n    img: 'https://static.wixstatic.com/media/95f186_25aa290e0baf4b8ea37cecd7251c78f4~mv2.jpeg/v1/fill/w_800,h_900,al_c,q_85,enc_avif,quality_auto/95f186_25aa290e0baf4b8ea37cecd7251c78f4~mv2.jpeg',\n    serviceValue: 'Residential Masonry & Repairs'\n  }\n];\n\nfunction setActiveCapability(idx) {\n  const item = capabilitiesData[idx];\n  if (!item) return;\n\n  document.querySelectorAll('.cap-tab').forEach((t) => {\n    const isSelected = Number(t.dataset.cap) === idx;\n    t.classList.toggle('active', isSelected);\n    t.classList.toggle('border-brand-red', isSelected);\n    t.classList.toggle('bg-brand-cream', isSelected);\n    t.classList.toggle('shadow-md', isSelected);\n    t.classList.toggle('border-transparent', !isSelected);\n    t.classList.toggle('bg-brand-cream/55', !isSelected);\n  });\n\n  document.querySelectorAll('.mobile-cap-pill').forEach((p) => {\n    const isSelected = Number(p.dataset.cap) === idx;\n    p.classList.toggle('bg-brand-red', isSelected);\n    p.classList.toggle('text-brand-cream', isSelected);\n    p.classList.toggle('bg-brand-cream', !isSelected);\n    p.classList.toggle('text-brand-ink', !isSelected);\n    p.classList.toggle('border', !isSelected);\n    p.classList.toggle('border-brand-red/25', !isSelected);\n  });\n\n  const capTag = document.getElementById('cap-tag');\n  const capTitle = document.getElementById('cap-title');\n  const capDesc = document.getElementById('cap-desc');\n  const capImage = document.getElementById('cap-image');\n  const capCtaBtn = document.getElementById('cap-cta-btn');\n  const bulletsEl = document.getElementById('cap-bullets');\n\n  if (capTag) capTag.textContent = item.tag;\n  if (capTitle) capTitle.textContent = item.title;\n  if (capDesc) capDesc.textContent = item.desc;\n  if (capImage) capImage.src = item.img;\n  if (capCtaBtn) capCtaBtn.setAttribute('onclick', `openEstimateDrawer('${item.serviceValue}')`);\n\n  if (bulletsEl) {\n    bulletsEl.innerHTML = item.bullets\n      .map((b) => `<li class=\"flex items-start gap-2.5\"><i class=\"fa-solid fa-square-check text-brand-red mt-1\"><\/i> <span>${b}<\/span><\/li>`)\n      .join('');\n  }\n}\n\ndocument.querySelectorAll('.cap-tab, .mobile-cap-pill').forEach((el) => {\n  el.addEventListener('click', () => setActiveCapability(Number(el.dataset.cap)));\n});\n\nfunction openEstimateDrawer(preselectService) {\n  if (preselectService) {\n    const sel = document.getElementById('drawer-service-select');\n    if (sel) sel.value = preselectService;\n  }\n  const backdrop = document.getElementById('estimate-drawer-backdrop');\n  const drawer = document.getElementById('estimate-drawer');\n  if (backdrop) backdrop.classList.remove('hidden');\n  if (drawer) drawer.classList.remove('translate-x-full');\n  document.body.style.overflow = 'hidden';\n}\n\nfunction closeEstimateDrawer() {\n  const backdrop = document.getElementById('estimate-drawer-backdrop');\n  const drawer = document.getElementById('estimate-drawer');\n  if (backdrop) backdrop.classList.add('hidden');\n  if (drawer) drawer.classList.add('translate-x-full');\n  document.body.style.overflow = '';\n}\n\ndocument.querySelectorAll('.faq-trigger').forEach((btn) => {\n  btn.addEventListener('click', () => {\n    const panel = btn.nextElementSibling;\n    const symbol = btn.querySelector('span:last-child');\n    const isOpen = panel && !panel.classList.contains('hidden');\n    document.querySelectorAll('.faq-panel').forEach((p) => p.classList.add('hidden'));\n    document.querySelectorAll('.faq-trigger span:last-child').forEach((s) => {\n      s.textContent = '+';\n    });\n    if (!isOpen && panel) {\n      panel.classList.remove('hidden');\n      if (symbol) symbol.textContent = '\u2212';\n    }\n  });\n});\n\nconst drawerQuoteForm = document.getElementById('drawer-quote-form');\nif (drawerQuoteForm) {\n  drawerQuoteForm.addEventListener('submit', (e) => {\n    e.preventDefault();\n    const msg = document.getElementById('drawer-success-msg');\n    if (msg) msg.classList.remove('hidden');\n    e.target.reset();\n  });\n}\n\nconst footerNewsletter = document.getElementById('footer-newsletter');\nif (footerNewsletter) {\n  footerNewsletter.addEventListener('submit', (e) => {\n    e.preventDefault();\n    const msg = document.getElementById('footer-news-msg');\n    if (msg) msg.classList.remove('hidden');\n    e.target.reset();\n  });\n}\n\nconst __NTB_DEV_SIGNATURE__ = Object.freeze({\n  agency: 'NTB Development',\n  client: 'LBM Masonry LLC',\n  buildYear: 2026,\n  architecture: 'Custom Static HTML/CSS/JS',\n  signatureId: 'NTB-DEV-F4303B997634D82E4A3FD5EF',\n  inquiry: 'If you need a website developed, please fill out this form: https://form.jotform.com/263145075701048'\n});\nif (typeof window !== 'undefined') {\n  Object.defineProperty(window, '__NTB_DEV_SIGNATURE__', {\n    value: __NTB_DEV_SIGNATURE__,\n    writable: false,\n    configurable: false,\n    enumerable: false\n  });\n}\n<\/script>\n  <template id=\"ntb-dev-easter-egg\" data-agency=\"NTB Development\" data-form=\"https://form.jotform.com/263145075701048\">If you need a website developed, please fill out this form: https://form.jotform.com/263145075701048<\/template>\n<\/body>\n<\/html>\n";
+    const WEB3FORMS_ACCESS_KEY = "eb7287a4-4823-4660-acdc-5ae0fe83da79";
+
+    const stepMetadata = [
+      {
+        title: "Header & Contact",
+        badge: "Revision 1 • Step 1 of 7",
+        heading: "Header, Location & Contact",
+        desc: "Click your logo, company name, navigation menu, phone number, or footer details in the live view to leave a Revision 1 note."
+      },
+      {
+        title: "Hero Banner",
+        badge: "Revision 1 • Step 2 of 7",
+        heading: "Hero Headline, Intro & Spec Strip",
+        desc: "Click any headline, paragraph, button, trade pillar, or the main hero photo on the right to specify what needs changed."
+      },
+      {
+        title: "Craft & Story",
+        badge: "Revision 1 • Step 3 of 7",
+        heading: "About LBM Masonry LLC & Story",
+        desc: "Click any text block, core value, or job-site photo in this section to open the revision comment box."
+      },
+      {
+        title: "Masonry Capabilities",
+        badge: "Revision 1 • Step 4 of 7",
+        heading: "Core Masonry Capabilities",
+        desc: "Use the division buttons below to view Commercial, Stonework, or Residential tabs, and click any element on the right to comment."
+      },
+      {
+        title: "Field Showcase",
+        badge: "Revision 1 • Step 5 of 7",
+        heading: "Field Showcase & 3-Step Process",
+        desc: "Click the section headline, workflow steps, or video showcase area on the right to note any changes."
+      },
+      {
+        title: "FAQ & Direct Contact",
+        badge: "Revision 1 • Step 6 of 7",
+        heading: "Frequently Asked Questions & Contact",
+        desc: "Click any question, answer, address, or contact card element on the right to request edits."
+      },
+      {
+        title: "Revision 1 Summary",
+        badge: "Revision 1 • Step 7 of 7",
+        heading: "Full Site Revision 1 Review",
+        desc: "Review all of your pinned Revision 1 comments below, add any overall notes, and click Submit Revision 1."
+      }
+    ];
+
+    let currentStep = 0;
+    const totalSteps = 7;
+
+    let revisionItems = [];
+    let activeDialogTargetEl = null;
+    let activeDialogExistingId = null;
+
+    function buildPreviewSrcdoc() {
+      return BASE_TEMPLATE_HTML;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const iframe = document.getElementById('live-preview-iframe');
+      iframe.onload = () => {
+        const idoc = iframe.contentDocument;
+        if (!idoc) return;
+
+        // Inject interactive hover, pinned highlight, and compact isolated-step styles (zero blank spaces)
+        const style = idoc.createElement('style');
+        style.textContent = `
+          .ntb-hover-target {
+            outline: 2px dashed #F59E0B !important;
+            outline-offset: 3px !important;
+            background-color: rgba(250, 204, 21, 0.14) !important;
+            cursor: pointer !important;
+            border-radius: 4px !important;
+            transition: outline 0.15s ease, background-color 0.15s ease !important;
+          }
+          .ntb-pinned-target {
+            outline: 3px solid #DC2626 !important;
+            outline-offset: 3px !important;
+            background-color: rgba(220, 38, 38, 0.14) !important;
+            box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.45) !important;
+            border-radius: 6px !important;
+            position: relative !important;
+          }
+          .ntb-section-hidden {
+            display: none !important;
+          }
+          /* Eliminate blank vertical spaces when viewing isolated steps */
+          body.ntb-isolated-mode {
+            padding-bottom: 0 !important;
+          }
+          body.ntb-isolated-mode #top {
+            min-height: 0 !important;
+          }
+          body.ntb-isolated-mode section,
+          body.ntb-isolated-mode footer {
+            padding-top: 2.25rem !important;
+            padding-bottom: 2.25rem !important;
+          }
+        `;
+        idoc.head.appendChild(style);
+
+        setupLiveViewSelection(idoc);
+        isolatePreviewForStep(currentStep);
+      };
+      iframe.srcdoc = buildPreviewSrcdoc();
+    });
+
+    function getSelectableElement(rawTarget, idoc) {
+      if (!rawTarget || rawTarget === idoc.body || rawTarget === idoc.documentElement) return null;
+      const selector = 'h1, h2, h3, h4, p, li, a, button, img, video, span, label, input, textarea, select, [data-ntb-pin]';
+      let el = rawTarget.closest(selector);
+      if (!el) return null;
+
+      if (el.tagName === 'I' && el.parentElement) {
+        el = el.parentElement;
+      }
+      if (el.tagName === 'SPAN' && el.parentElement && ['BUTTON', 'A', 'H1', 'H2', 'H3', 'LI'].includes(el.parentElement.tagName)) {
+        el = el.parentElement;
+      }
+      return el;
+    }
+
+    function inferSectionLabel(el, idoc) {
+      if (el.closest('header') || el.closest('#site-nav-drawer')) return 'Header & Navigation';
+      if (el.closest('#craft')) return 'Craft & Story';
+      if (el.closest('#capabilities')) return 'Core Masonry Capabilities';
+      if (el.closest('#field-reel')) return 'Field Showcase';
+      if (el.closest('#contact-band')) return 'Direct Contact Card';
+      if (el.closest('#questions')) return 'FAQ Section';
+      if (el.closest('footer')) return 'Footer';
+      if (el.closest('#top')) return 'Hero Banner';
+      return stepMetadata[currentStep]?.title || 'Website Section';
+    }
+
+    function describeElement(el) {
+      const tag = el.tagName.toUpperCase();
+      if (tag === 'IMG') {
+        return {
+          type: 'Image / Photo',
+          snippet: el.alt ? `Photo: "${el.alt}"` : 'Section Photograph'
+        };
+      }
+      if (tag === 'VIDEO') {
+        return {
+          type: 'Video Player',
+          snippet: 'On-Site Construction Showcase Video'
+        };
+      }
+      const cleanText = (el.innerText || el.textContent || el.placeholder || '').replace(/\s+/g, ' ').trim();
+      const shortSnippet = cleanText.length > 140 ? cleanText.slice(0, 137) + '...' : (cleanText || `${tag} Element`);
+      const typeMap = {
+        H1: 'Main Headline',
+        H2: 'Section Heading',
+        H3: 'Subheading',
+        P: 'Paragraph Text',
+        LI: 'Bullet Item',
+        A: 'Link / Call Button',
+        BUTTON: 'Button / Tab',
+        INPUT: 'Form Input',
+        TEXTAREA: 'Form Text Area',
+        SELECT: 'Dropdown Field'
+      };
+      return {
+        type: typeMap[tag] || 'Page Element',
+        snippet: `"${shortSnippet}"`
+      };
+    }
+
+    function setupLiveViewSelection(idoc) {
+      let lastHovered = null;
+
+      idoc.addEventListener('mouseover', (e) => {
+        const target = getSelectableElement(e.target, idoc);
+        if (lastHovered && lastHovered !== target) {
+          lastHovered.classList.remove('ntb-hover-target');
+        }
+        if (target) {
+          target.classList.add('ntb-hover-target');
+          lastHovered = target;
+        }
+      }, true);
+
+      idoc.addEventListener('mouseout', (e) => {
+        if (lastHovered && !lastHovered.contains(e.relatedTarget)) {
+          lastHovered.classList.remove('ntb-hover-target');
+          lastHovered = null;
+        }
+      }, true);
+
+      idoc.addEventListener('click', (e) => {
+        const target = getSelectableElement(e.target, idoc);
+        if (!target) return;
+
+        // Let interactive nav drawer toggles, capability tabs, and FAQ accordions work naturally
+        if (
+          target.id === 'site-nav-toggle' ||
+          target.closest('#site-nav-drawer') ||
+          target.classList.contains('cap-tab') ||
+          target.classList.contains('mobile-cap-pill') ||
+          target.classList.contains('faq-trigger')
+        ) {
+          if (target.id === 'site-nav-toggle') return;
+        } else {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+
+        openCommentDialogForElement(target, idoc);
+      }, true);
+    }
+
+    function closeWelcomeGuide() {
+      document.getElementById('welcome-guide-backdrop')?.classList.add('hidden');
+      document.getElementById('welcome-guide-modal')?.classList.add('hidden');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeWelcomeGuide();
+        closeCommentDialog();
+      }
+    });
+
+    function openCommentDialogForElement(el, idoc) {
+      activeDialogTargetEl = el;
+      const existing = revisionItems.find((item) => item.elRef === el);
+      activeDialogExistingId = existing ? existing.id : null;
+
+      const sectionName = inferSectionLabel(el, idoc);
+      const info = describeElement(el);
+
+      document.getElementById('dialog-section-tag').textContent = `Revision 1 • ${sectionName}`;
+      document.getElementById('dialog-title').textContent = existing ? 'Edit Revision 1 Note' : 'What needs changed here?';
+      document.getElementById('dialog-element-type').textContent = info.type;
+      document.getElementById('dialog-selected-preview').textContent = info.snippet;
+
+      const inputBox = document.getElementById('dialog-comment-input');
+      inputBox.value = existing ? existing.comment : '';
+
+      const delBtn = document.getElementById('dialog-delete-btn');
+      if (existing) {
+        delBtn.classList.remove('hidden');
+      } else {
+        delBtn.classList.add('hidden');
+      }
+
+      document.getElementById('comment-dialog-backdrop').classList.remove('hidden');
+      document.getElementById('comment-dialog').classList.remove('hidden');
+      setTimeout(() => inputBox.focus(), 50);
+    }
+
+    function closeCommentDialog() {
+      document.getElementById('comment-dialog-backdrop').classList.add('hidden');
+      document.getElementById('comment-dialog').classList.add('hidden');
+      activeDialogTargetEl = null;
+      activeDialogExistingId = null;
+    }
+
+    function saveCommentDialog() {
+      const commentVal = document.getElementById('dialog-comment-input').value.trim();
+      if (!commentVal) {
+        document.getElementById('dialog-comment-input').focus();
+        return;
+      }
+      if (!activeDialogTargetEl) return;
+
+      const iframe = document.getElementById('live-preview-iframe');
+      const idoc = iframe?.contentDocument;
+
+      if (activeDialogExistingId) {
+        const item = revisionItems.find((i) => i.id === activeDialogExistingId);
+        if (item) {
+          item.comment = commentVal;
+        }
+      } else {
+        const info = describeElement(activeDialogTargetEl);
+        const sectionName = idoc ? inferSectionLabel(activeDialogTargetEl, idoc) : stepMetadata[currentStep].title;
+        const newId = 'rev-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+        activeDialogTargetEl.classList.add('ntb-pinned-target');
+        activeDialogTargetEl.setAttribute('data-ntb-pin', newId);
+
+        revisionItems.push({
+          id: newId,
+          stepIdx: currentStep,
+          sectionName,
+          elementType: info.type,
+          snippet: info.snippet,
+          comment: commentVal,
+          elRef: activeDialogTargetEl
+        });
+      }
+
+      renderPinnedRevisions();
+      closeCommentDialog();
+    }
+
+    function deleteCurrentDialogNote() {
+      if (!activeDialogExistingId) return;
+      removeRevisionItem(activeDialogExistingId);
+      closeCommentDialog();
+    }
+
+    function removeRevisionItem(id) {
+      const idx = revisionItems.findIndex((i) => i.id === id);
+      if (idx === -1) return;
+      const item = revisionItems[idx];
+      if (item.elRef) {
+        item.elRef.classList.remove('ntb-pinned-target');
+        item.elRef.removeAttribute('data-ntb-pin');
+      }
+      revisionItems.splice(idx, 1);
+      renderPinnedRevisions();
+    }
+
+    function focusRevisionItem(id) {
+      const item = revisionItems.find((i) => i.id === id);
+      if (!item) return;
+      if (currentStep !== 6 && item.stepIdx !== currentStep) {
+        goToStep(item.stepIdx);
+      }
+      if (item.elRef) {
+        item.elRef.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const iframe = document.getElementById('live-preview-iframe');
+        if (iframe?.contentDocument) {
+          openCommentDialogForElement(item.elRef, iframe.contentDocument);
+        }
+      }
+    }
+
+    function renderPinnedRevisions() {
+      const total = revisionItems.length;
+      document.getElementById('changes-count').textContent = String(total);
+      document.getElementById('pinned-count-label').textContent = total === 1 ? '1 item selected' : `${total} items selected`;
+
+      const listEl = document.getElementById('pinned-revisions-list');
+      if (total === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-xl border-2 border-dashed border-slate-200 text-center space-y-1.5">
+            <i class="fa-solid fa-arrow-pointer text-amber-500 text-lg"></i>
+            <p class="text-xs font-semibold text-slate-700">No items clicked yet</p>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Click any text, button, or image on the live website preview to open the comment box and tell us what to change.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = revisionItems.map((item, idx) => `
+        <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-300 space-y-1.5 hover:border-red-500 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-700">
+              #${idx + 1} • ${item.sectionName} (${item.elementType})
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="focusRevisionItem('${item.id}')" class="text-[11px] font-bold text-slate-700 hover:text-red-600 px-1.5 py-0.5 rounded bg-white border border-slate-200">
+                Edit
+              </button>
+              <button type="button" onclick="removeRevisionItem('${item.id}')" aria-label="Delete note" class="text-[11px] font-bold text-red-600 hover:text-red-800 px-1.5 py-0.5 rounded bg-white border border-slate-200">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-500 truncate italic">${item.snippet}</div>
+          <div class="text-xs font-semibold text-slate-900 bg-white p-2 rounded-lg border border-amber-200">
+            ${item.comment}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchIframeCapability(idx) {
+      const iframe = document.getElementById('live-preview-iframe');
+      const idoc = iframe?.contentDocument;
+      if (!idoc) return;
+      const tabBtn = idoc.querySelector(`.cap-tab[data-cap="${idx}"]`);
+      if (tabBtn) tabBtn.click();
+    }
+
+    function isolatePreviewForStep(stepIdx) {
+      const iframe = document.getElementById('live-preview-iframe');
+      const idoc = iframe?.contentDocument;
+      if (!idoc) return;
+
+      const headerEl = idoc.querySelector('#top > header');
+      const heroGridEl = idoc.querySelector('#top > div.flex-1');
+      const tickerEl = idoc.querySelector('body > div.bg-brand-red');
+      const craftSec = idoc.getElementById('craft');
+      const capSec = idoc.getElementById('capabilities');
+      const reelSec = idoc.getElementById('field-reel');
+      const faqSec = idoc.getElementById('questions');
+      const footerEl = idoc.querySelector('footer');
+
+      const allBlocks = [headerEl, heroGridEl, tickerEl, craftSec, capSec, reelSec, faqSec, footerEl].filter(Boolean);
+
+      // Step 7 (index 6): Full Website Revision 1 Overview
+      if (stepIdx === 6) {
+        idoc.body.classList.remove('ntb-isolated-mode');
+        allBlocks.forEach((b) => b.classList.remove('ntb-section-hidden'));
+        if (idoc.defaultView) idoc.defaultView.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Enable compact isolated mode so there is NO blank vertical whitespace between/below sections
+      idoc.body.classList.add('ntb-isolated-mode');
+      allBlocks.forEach((b) => b.classList.add('ntb-section-hidden'));
+
+      if (stepIdx === 0) {
+        if (headerEl) headerEl.classList.remove('ntb-section-hidden');
+        if (footerEl) footerEl.classList.remove('ntb-section-hidden');
+      } else if (stepIdx === 1) {
+        if (heroGridEl) heroGridEl.classList.remove('ntb-section-hidden');
+        if (tickerEl) tickerEl.classList.remove('ntb-section-hidden');
+      } else if (stepIdx === 2) {
+        if (craftSec) craftSec.classList.remove('ntb-section-hidden');
+      } else if (stepIdx === 3) {
+        if (capSec) capSec.classList.remove('ntb-section-hidden');
+      } else if (stepIdx === 4) {
+        if (reelSec) reelSec.classList.remove('ntb-section-hidden');
+      } else if (stepIdx === 5) {
+        if (faqSec) faqSec.classList.remove('ntb-section-hidden');
+      }
+
+      if (idoc.defaultView) idoc.defaultView.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function goToStep(stepIdx) {
+      if (stepIdx < 0 || stepIdx >= totalSteps) return;
+      currentStep = stepIdx;
+      const meta = stepMetadata[stepIdx];
+
+      isolatePreviewForStep(stepIdx);
+
+      document.getElementById('wizard-step-label').textContent = `Step ${stepIdx + 1} of ${totalSteps} • ${meta.title}`;
+      document.getElementById('step-badge-text').textContent = meta.badge;
+      document.getElementById('step-heading-text').textContent = meta.heading;
+      document.getElementById('step-desc-text').textContent = meta.desc;
+
+      document.getElementById('preview-status-bar').textContent =
+        stepIdx === totalSteps - 1
+          ? 'Revision 1 • Step 7: Full Website View — Click any item to add a note'
+          : `Revision 1 • Step ${stepIdx + 1}: ${meta.title} — Click any element to comment`;
+
+      const step4Helper = document.getElementById('step4-tab-helper');
+      const step7Panel = document.getElementById('step7-submit-panel');
+      const helperBanner = document.getElementById('click-helper-banner');
+
+      if (stepIdx === 3) step4Helper.classList.remove('hidden');
+      else step4Helper.classList.add('hidden');
+
+      if (stepIdx === 6) {
+        step7Panel.classList.remove('hidden');
+        helperBanner.classList.add('hidden');
+      } else {
+        step7Panel.classList.add('hidden');
+        helperBanner.classList.remove('hidden');
+      }
+
+      const pct = Math.round(((stepIdx + 1) / totalSteps) * 100);
+      document.getElementById('wizard-progress-pct').textContent = `${pct}%`;
+      document.getElementById('wizard-progress-bar').style.width = `${pct}%`;
+
+      document.querySelectorAll('.step-pill').forEach((pill, idx) => {
+        if (idx === stepIdx) {
+          pill.className = 'step-pill py-1.5 rounded-md text-[11px] font-extrabold bg-slate-900 text-amber-300 text-center';
+        } else if (idx < stepIdx) {
+          pill.className = 'step-pill py-1.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 text-center';
+        } else {
+          pill.className = 'step-pill py-1.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 text-center';
+        }
+      });
+
+      document.getElementById('prev-step-btn').disabled = stepIdx === 0;
+      const nextBtn = document.getElementById('next-step-btn');
+      if (stepIdx === totalSteps - 1) {
+        nextBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        nextBtn.innerHTML = stepIdx === totalSteps - 2
+          ? '<span>View Full Website &amp; Submit</span> <i class="fa-solid fa-eye"></i>'
+          : '<span>Next Section</span> <i class="fa-solid fa-arrow-right"></i>';
+      }
+
+      document.getElementById('wizard-scroll-area').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextStep() { goToStep(currentStep + 1); }
+    function prevStep() { goToStep(currentStep - 1); }
+
+    function setPreviewViewport(mode) {
+      const iframe = document.getElementById('live-preview-iframe');
+      const dBtn = document.getElementById('vp-desktop-btn');
+      const mBtn = document.getElementById('vp-mobile-btn');
+      const wrapper = iframe.parentElement;
+      if (mode === 'mobile') {
+        wrapper.style.padding = '16px';
+        iframe.style.width = '390px';
+        iframe.style.maxWidth = '390px';
+        iframe.style.borderRadius = '28px';
+        iframe.style.border = '8px solid #0F172A';
+        iframe.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.75)';
+        iframe.style.height = '100%';
+        mBtn.className = 'px-3 py-1.5 rounded-md bg-red-600 text-white transition shadow flex items-center gap-1.5';
+        dBtn.className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition flex items-center gap-1.5';
+      } else {
+        wrapper.style.padding = '0px';
+        iframe.style.width = '100%';
+        iframe.style.maxWidth = '100%';
+        iframe.style.borderRadius = '0px';
+        iframe.style.border = 'none';
+        iframe.style.boxShadow = 'none';
+        iframe.style.height = '100%';
+        dBtn.className = 'px-3 py-1.5 rounded-md bg-slate-700 text-amber-300 transition flex items-center gap-1.5';
+        mBtn.className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition flex items-center gap-1.5';
+      }
+    }
+
+    function switchMobilePane(pane) {
+      const left = document.getElementById('left-editor-pane');
+      const right = document.getElementById('right-preview-pane');
+      const eBtn = document.getElementById('pane-edit-btn');
+      const pBtn = document.getElementById('pane-preview-btn');
+      if (pane === 'preview') {
+        left.classList.add('hidden');
+        left.classList.remove('flex');
+        right.classList.remove('hidden');
+        right.classList.add('flex');
+        pBtn.className = 'px-2.5 py-1.5 rounded-md bg-red-600 text-white';
+        eBtn.className = 'px-2.5 py-1.5 rounded-md text-slate-300';
+      } else {
+        right.classList.add('hidden');
+        right.classList.remove('flex');
+        left.classList.remove('hidden');
+        left.classList.add('flex');
+        eBtn.className = 'px-2.5 py-1.5 rounded-md bg-red-600 text-white';
+        pBtn.className = 'px-2.5 py-1.5 rounded-md text-slate-300';
+      }
+    }
+
+    function buildRevisionSummaryText() {
+      const generalNote = document.getElementById('f_general_notes').value.trim();
+      const lines = [
+        "REVISION 1 SUBMISSION — LBM MASONRY LLC",
+        "=======================================",
+        `Submitted By: ${document.getElementById('sender_name').value.trim() || 'LBM Masonry LLC'} (${document.getElementById('sender_email').value.trim() || 'bugarinmasonryinc@yahoo.com'})`,
+        `Selected Page Revision Notes (${revisionItems.length}):`
+      ];
+
+      if (revisionItems.length === 0) {
+        lines.push("  - None");
+      } else {
+        revisionItems.forEach((item, idx) => {
+          lines.push(`  ${idx + 1}. [${item.sectionName} — ${item.elementType}]`);
+          lines.push(`     Selected: ${item.snippet}`);
+          lines.push(`     Change Requested: ${item.comment}`);
+        });
+      }
+
+      lines.push("");
+      lines.push("General Revision 1 Comments:");
+      lines.push(generalNote ? `  ${generalNote}` : "  - None");
+
+      return lines.join("\n");
+    }
+
+    async function submitRevision1() {
+      const btn = document.getElementById('direct-send-btn');
+      const resultBox = document.getElementById('submission-result');
+      const statusTitle = document.getElementById('submission-status-title');
+      const statusDesc = document.getElementById('submission-status-desc');
+
+      const summaryText = buildRevisionSummaryText();
+      const senderName = document.getElementById('sender_name').value.trim() || "LBM Masonry LLC";
+      const senderEmail = document.getElementById('sender_email').value.trim() || "bugarinmasonryinc@yahoo.com";
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Submitting Revision 1...</span>';
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: "Revision 1 - LBM Masonry LLC",
+            from_name: "LBM Masonry LLC — Revision 1",
+            name: senderName,
+            email: senderEmail,
+            replyto: senderEmail,
+            Revision_1_Notes: summaryText
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Submission failed");
+        }
+
+        resultBox.classList.remove('hidden');
+        statusTitle.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i> <span>Thank you for your submission!</span>';
+        statusDesc.textContent = 'Your Revision 1 notes and selected page comments have been sent directly to NTB Development. We will begin working on these updates shortly!';
+      } catch (err) {
+        resultBox.classList.remove('hidden');
+        statusTitle.innerHTML = '<i class="fa-solid fa-circle-exclamation text-amber-600"></i> <span>Submission Issue</span>';
+        statusDesc.textContent = 'Something went wrong sending your Revision 1 feedback. Please check your internet connection or try again.';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Submit Revision 1</span>';
+      }
+    }
+  </script>
+</body>
+</html>
