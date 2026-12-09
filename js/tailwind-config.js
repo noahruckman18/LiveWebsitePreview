@@ -5,10 +5,10 @@ tailwind.config = {
         brand: {
           red: '#D0000E',
           crimson: '#871414',
-          cream: '#FDFFEF',
-          parchment: '#F4F6DF',
+          cream: '#050505',
+          parchment: '#111214',
           sand: '#FFE0D1',
-          ink: '#171615',
+          ink: '#F8FAFC',
         }
       },
       fontFamily: {
