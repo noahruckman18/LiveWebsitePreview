@@ -1,34 +1,44 @@
-const mobileToggle = document.getElementById('mobile-nav-toggle');
-const mobileDrawer = document.getElementById('mobile-nav-drawer');
-const mobileIcon = document.getElementById('mobile-nav-icon');
+function toggleSiteNavDrawer(forceState) {
+  const drawer = document.getElementById('site-nav-drawer');
+  const backdrop = document.getElementById('site-nav-backdrop');
+  const toggleBtn = document.getElementById('site-nav-toggle');
+  if (!drawer) return;
 
-function closeMobileMenu() {
-  if (mobileDrawer) mobileDrawer.classList.add('hidden');
-  if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
-  if (mobileIcon) {
-    mobileIcon.classList.remove('fa-xmark');
-    mobileIcon.classList.add('fa-bars-staggered');
+  const isOpen = drawer.classList.contains('drawer-open');
+  const shouldOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+
+  if (shouldOpen) {
+    drawer.classList.add('drawer-open');
+    if (backdrop) backdrop.classList.add('backdrop-open');
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('nav-drawer-open');
+    document.body.classList.add('nav-drawer-open');
+  } else {
+    drawer.classList.remove('drawer-open');
+    if (backdrop) backdrop.classList.remove('backdrop-open');
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('nav-drawer-open');
+    document.body.classList.remove('nav-drawer-open');
   }
 }
 
-if (mobileToggle) {
-  mobileToggle.addEventListener('click', () => {
-    const isHidden = mobileDrawer && mobileDrawer.classList.contains('hidden');
-    if (isHidden) {
-      mobileDrawer.classList.remove('hidden');
-      mobileToggle.setAttribute('aria-expanded', 'true');
-      if (mobileIcon) {
-        mobileIcon.classList.remove('fa-bars-staggered');
-        mobileIcon.classList.add('fa-xmark');
-      }
-    } else {
-      closeMobileMenu();
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 1280) {
+    const drawer = document.getElementById('site-nav-drawer');
+    if (drawer && drawer.classList.contains('drawer-open')) {
+      toggleSiteNavDrawer(false);
     }
-  });
-}
+  }
+});
 
-document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-  link.addEventListener('click', closeMobileMenu);
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const drawer = document.getElementById('site-nav-drawer');
+    if (drawer && drawer.classList.contains('drawer-open')) {
+      toggleSiteNavDrawer(false);
+    }
+    closeEstimateDrawer();
+  }
 });
 
 const capabilitiesData = [
@@ -179,7 +189,7 @@ const __NTB_DEV_SIGNATURE__ = Object.freeze({
   client: 'LBM Masonry LLC',
   buildYear: 2026,
   architecture: 'Custom Static HTML/CSS/JS',
-  signatureId: 'NTB-DEV-F1289361FCD39B717DA024C3',
+  signatureId: 'NTB-DEV-F4303B997634D82E4A3FD5EF',
   inquiry: 'If you need a website developed, please fill out this form: https://form.jotform.com/263145075701048'
 });
 if (typeof window !== 'undefined') {
