@@ -1,8 +1,23 @@
 html, body {
   max-width: 100%;
   overflow-x: hidden;
-  background-color: #050505;
+  background-color: #090A0C;
   color: #F8FAFC;
+}
+
+.hero-ambient-glow {
+  background-color: #090A0C;
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 66%),
+    radial-gradient(circle at 75% 75%, rgba(208, 0, 14, 0.09) 0%, transparent 55%),
+    linear-gradient(145deg, #121418 0%, #090A0D 55%, #060709 100%);
+}
+
+.dark-section-glow {
+  background-color: #0B0C0F;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 45%, transparent 75%),
+    linear-gradient(180deg, #101216 0%, #090A0C 100%);
 }
 
 html.nav-drawer-open,
