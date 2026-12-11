@@ -189,7 +189,7 @@ const __NTB_DEV_SIGNATURE__ = Object.freeze({
   client: 'LBM Masonry LLC',
   buildYear: 2026,
   architecture: 'Custom Static HTML/CSS/JS',
-  signatureId: 'NTB-DEV-2979BC8D66D7FACE560F4395',
+  signatureId: 'NTB-DEV-08DF79DC2589628D763C7496',
   inquiry: 'If you need a website developed, please fill out this form: https://form.jotform.com/263145075701048'
 });
 if (typeof window !== 'undefined') {
